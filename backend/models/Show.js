@@ -4,6 +4,7 @@ const TierPriceSchema = new mongoose.Schema(
     {
         tierName: { type: String, required: true, trim: true },
         finalPrice: { type: Number, required: true, min: 0 },
+        totalCapacity: { type: Number, default: 0, min: 0 },
         bookedCount: { type: Number, default: 0, min: 0 },
     },
     { _id: false }

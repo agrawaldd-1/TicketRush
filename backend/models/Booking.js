@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 
 const BookedSeatSchema = new mongoose.Schema(
     {
+        seatId: { type: mongoose.Schema.Types.ObjectId, ref: "Seat", default: null },
+        showSeatId: { type: mongoose.Schema.Types.ObjectId, ref: "ShowSeat", default: null },
         seatNumber: { type: String, trim: true },
         tierName: { type: String, required: true, trim: true },
         price: { type: Number, required: true, min: 0 },
@@ -51,6 +53,11 @@ const BookingSchema = new mongoose.Schema(
             },
             razorpaySignature: { type: String, trim: true },
         },
+        paymentId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Payment",
+            default: null,
+        },
         status: {
             type: String,
             enum: ["PENDING", "CONFIRMED", "FAILED", "CANCELLED"],
@@ -58,6 +65,9 @@ const BookingSchema = new mongoose.Schema(
             index: true,
         },
         qrCodeUrl: { type: String, trim: true, default: "" },
+        expiresAt: { type: Date, default: null, index: true },
+        cancelledAt: { type: Date, default: null },
+        cancellationReason: { type: String, trim: true, default: "" },
     },
     { timestamps: true }
 );

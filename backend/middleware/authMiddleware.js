@@ -4,12 +4,15 @@ import { User } from "../models/User.js";
 export const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
-    const bearerToken =
-      authHeader && authHeader.startsWith("Bearer ")
-        ? authHeader.split(" ")[1]?.trim()
-        : null;
 
-    const token = bearerToken || req.cookies?.accessToken;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({
+        success: false,
+        message: "Access Denied. No Token Provided.",
+      });
+    }
+
+    const token = authHeader.split(" ")[1]?.trim();
 
     if (!token) {
       return res.status(401).json({
@@ -18,15 +21,8 @@ export const protect = async (req, res, next) => {
       });
     }
 
-    if (!process.env.JWT_SECRET) {
-      return res.status(500).json({
-        success: false,
-        message: "Internal Server Error",
-      });
-    }
-
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(decoded.id).select("_id name email role isVerified");
+    const user = await User.findById(decoded.id).select("_id name email role");
 
     if (!user) {
       return res.status(401).json({
@@ -40,7 +36,6 @@ export const protect = async (req, res, next) => {
       name: user.name,
       email: user.email,
       role: user.role,
-      isVerified: user.isVerified,
     };
 
     next();

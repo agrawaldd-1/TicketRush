@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { User } from "../models/User.js";
@@ -64,8 +65,11 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    // Only allow USER or ORGANIZER on public signup; ADMIN must be provisioned directly
-    const safeRole = requestedRole === "ORGANIZER" ? "ORGANIZER" : "USER";
+    // Allow USER, MANAGEMENT, or ORGANIZER on public signup; ADMIN must be provisioned directly
+    const safeRole =
+      requestedRole === "MANAGEMENT" || requestedRole === "ORGANIZER"
+        ? requestedRole
+        : "USER";
 
     // Pass plain password so UserSchema.pre("save") hashes it exactly once
     const user = await User.create({
@@ -267,46 +271,110 @@ export const getProfile = async (req, res) => {
   }
 };
 
-// export const updateProfile = async (req, res) => {
-//   try {
-//     const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+export const updateProfile = async (req, res) => {
+  try {
+    const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
 
-//     if (!name) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Name is required",
-//       });
-//     }
+    if (!name) {
+      return res.status(400).json({
+        success: false,
+        message: "Name is required",
+      });
+    }
 
-//     const user = await User.findByIdAndUpdate(
-//       req.user.id,
-//       { $set: { name } },
-//       { new: true, runValidators: true }
-//     );
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      { $set: { name } },
+      { returnDocument: "after", runValidators: true }
+    );
 
-//     if (!user) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "User not found",
-//       });
-//     }
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
 
-//     return res.status(200).json({
-//       success: true,
-//       message: "Profile updated successfully",
-//       user: {
-//         id: user._id,
-//         name: user.name,
-//         email: user.email,
-//         role: user.role,
-//         isVerified: user.isVerified,
-//       },
-//     });
-//   } catch (error) {
-//     console.error("updateProfile error:", error);
-//     return res.status(500).json({
-//       success: false,
-//       message: "Internal Server Error",
-//     });
-//   }
-// };
+    return res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isVerified: user.isVerified,
+      },
+    });
+  } catch (error) {
+    console.error("updateProfile error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
+export const forgotPassword = async (req, res) => {
+  try {
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      // Do not reveal whether an email exists in production
+      return res.status(200).json({
+        success: true,
+        message: "If that email is registered, a password reset token has been sent.",
+      });
+    }
+
+    const rawToken = crypto.randomBytes(24).toString("hex");
+    const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
+
+    user.resetPasswordToken = hashedToken;
+    user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
+    await user.save({ validateBeforeSave: false });
+
+    return res.status(200).json({
+      success: true,
+      message: "If that email is registered, a password reset token has been sent.",
+      ...(process.env.NODE_ENV !== "production" && { resetToken: rawToken }),
+    });
+  } catch (error) {
+    console.error("forgotPassword error:", error);
+    return res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
+
+export const resetPassword = async (req, res) => {
+  try {
+    const { token, password } = req.body;
+    const hashedToken = crypto.createHash("sha256").update(String(token)).digest("hex");
+
+    const user = await User.findOne({
+      resetPasswordToken: hashedToken,
+      resetPasswordExpires: { $gt: new Date() },
+    }).select("+password +resetPasswordToken +resetPasswordExpires");
+
+    if (!user) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid or expired password reset token",
+      });
+    }
+
+    user.password = password;
+    user.resetPasswordToken = null;
+    user.resetPasswordExpires = null;
+    user.refreshToken = null;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Password reset successful. Please sign in with your new password.",
+    });
+  } catch (error) {
+    console.error("resetPassword error:", error);
+    return res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};

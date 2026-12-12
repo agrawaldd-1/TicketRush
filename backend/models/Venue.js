@@ -12,6 +12,11 @@ const VenueSchema = new mongoose.Schema(
             index: true,
         },
         pricingMultiplier: { type: Number, default: 1.0, min: 0.5, max: 3.0 },
+        marketTier: {
+            type: String,
+            enum: ["BUDGET", "STANDARD", "PREMIUM", "LUXURY"],
+            default: "STANDARD",
+        },
         isListed: { type: Boolean, default: false },
     },
     { timestamps: true }

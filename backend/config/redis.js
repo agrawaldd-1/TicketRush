@@ -2,32 +2,40 @@ import dotenv from "dotenv";
 import Redis from "ioredis";
 
 dotenv.config({
-    path: "./.env",
+  path: "./.env",
 });
 
 const redisUrl = process.env.REDIS_URL || "redis://127.0.0.1:6379";
 
 const redisOptions = {
-    // BullMQ requires maxRetriesPerRequest to be null when sharing/reusing ioredis options
-    maxRetriesPerRequest: null,
-    enableReadyCheck: false,
-    retryStrategy(times) {
-        return Math.min(times * 200, 3000);
-    },
+  maxRetriesPerRequest: null,
+  enableReadyCheck: false,
+  enableOfflineQueue: false,
+  retryStrategy(times) {
+    if (times > 2) {
+      console.warn(
+        "⚠️  Redis not running — continuing with MongoDB atomic seat locks"
+      );
+      return null; // Stop retrying infinitely when Redis isn't running locally
+    }
+    return Math.min(times * 300, 1000);
+  },
 };
 
 export const createRedisClient = () => {
-    const client = new Redis(redisUrl, redisOptions);
+  const client = new Redis(redisUrl, redisOptions);
 
-    client.on("connect", () => {
-        console.log("✅ Redis Connected");
-    });
+  client.on("connect", () => {
+    console.log("✅ Redis Connected");
+  });
 
-    client.on("error", (error) => {
-        console.error("❌ Redis Error:", error.message);
-    });
+  client.on("error", (error) => {
+    if (error.code !== "ECONNREFUSED") {
+      console.error("❌ Redis Error:", error.message);
+    }
+  });
 
-    return client;
+  return client;
 };
 
 export const redis = createRedisClient();

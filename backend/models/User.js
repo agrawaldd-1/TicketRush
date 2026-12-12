@@ -15,11 +15,13 @@ const UserSchema = new mongoose.Schema(
         password: { type: String, required: true, select: false },
         role: {
             type: String,
-            enum: ["USER", "ORGANIZER", "ADMIN"],
+            enum: ["USER", "MANAGEMENT", "ORGANIZER", "ADMIN"],
             default: "USER",
         },
         isVerified: { type: Boolean, default: false },
         refreshToken: { type: String, select: false },
+        resetPasswordToken: { type: String, select: false, default: null },
+        resetPasswordExpires: { type: Date, select: false, default: null },
     },
     { timestamps: true }
 );

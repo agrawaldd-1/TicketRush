@@ -6,6 +6,8 @@ import {
   logoutUser,
   getProfile,
   updateProfile,
+  forgotPassword,
+  resetPassword,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
@@ -15,7 +17,10 @@ router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.post("/refresh", refreshAccessToken);
 router.post("/logout", protect, logoutUser);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
 router.get("/profile", protect, getProfile);
-// router.patch("/profile", protect, updateProfile);
+router.get("/me", protect, getProfile);
+router.patch("/profile", protect, updateProfile);
 
 export default router;

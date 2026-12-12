@@ -1,13 +1,190 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { Link, Route, Routes } from "react-router-dom";
+import { Loader2 } from "lucide-react";
+import api from "./services/api.js";
+import { getProfile } from "./services/authService.js";
+import Navbar from "./components/Navbar.jsx";
+import AdminGuard from "./components/AdminGuard.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
+import AdminRevenuePage from "./pages/AdminRevenuePage.jsx";
+import AdminVenuesPage from "./pages/AdminVenuesPage.jsx";
+import AdminActivityPage from "./pages/AdminActivityPage.jsx";
+import AdminUsersPage from "./pages/AdminUsersPage.jsx";
+import AdminEventsPage from "./pages/AdminEventsPage.jsx";
+import AdminBookingsPage from "./pages/AdminBookingsPage.jsx";
+import AdminPaymentsPage from "./pages/AdminPaymentsPage.jsx";
 
 export function App() {
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authChecking, setAuthChecking] = useState(() =>
+    Boolean(localStorage.getItem("token"))
+  );
+  const [backendOnline, setBackendOnline] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    api
+      .get("/health", { baseURL: "/api" })
+      .then(() => {
+        if (active) setBackendOnline(true);
+      })
+      .catch(() => {
+        if (active) setBackendOnline(false);
+      });
+
+    const token = localStorage.getItem("token");
+    if (token) {
+      getProfile(token)
+        .then((res) => {
+          if (!active) return;
+          setCurrentUser(res.user || null);
+          setAuthChecking(false);
+        })
+        .catch(() => {
+          if (!active) return;
+          localStorage.removeItem("token");
+          setCurrentUser(null);
+          setAuthChecking(false);
+        });
+    }
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setCurrentUser(null);
+  };
+
   return (
-    <main className="min-h-screen bg-[#FFFAF1] text-[#3B271D] flex items-center justify-center p-6">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold">TicketRush</h1>
-        <p className="mt-2 text-sm text-[#6E5546]">Frontend ready for step-by-step build.</p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-[#FFFAF1] text-[#3B271D]">
+      <Navbar currentUser={currentUser} onLogout={handleLogout} />
+
+      <main className="pb-12">
+        {authChecking ? (
+          <div className="flex min-h-[60vh] items-center justify-center">
+            <div className="flex items-center gap-2.5 text-sm font-medium text-[#7A5A44]">
+              <Loader2 className="h-5 w-5 animate-spin text-[#AF734A]" />
+              Restoring session...
+            </div>
+          </div>
+        ) : (
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  currentUser={currentUser}
+                  backendOnline={backendOnline}
+                />
+              }
+            />
+            <Route
+              path="/login"
+              element={<LoginPage onAuthChange={setCurrentUser} />}
+            />
+            <Route
+              path="/register"
+              element={<RegisterPage onAuthChange={setCurrentUser} />}
+            />
+            <Route
+              path="/profile"
+              element={
+                <ProfilePage
+                  currentUser={currentUser}
+                  onAuthChange={setCurrentUser}
+                  onLogout={handleLogout}
+                />
+              }
+            />
+            <Route
+              path="/admin/revenue"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminRevenuePage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/venues"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminVenuesPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/activity"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminActivityPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminUsersPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/events"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminEventsPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminBookingsPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/payments"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminPaymentsPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <div className="mx-auto mt-16 max-w-md rounded-2xl border border-[#C0A891]/60 bg-[#EFE0BB]/50 p-8 text-center">
+                  <p className="font-mono text-sm font-bold text-[#AF734A]">
+                    404
+                  </p>
+                  <h1 className="mt-2 font-serif text-2xl font-bold text-[#3B271D]">
+                    Page Not Found
+                  </h1>
+                  <p className="mt-2 text-sm text-[#7A5A44]">
+                    This URL does not match any TicketRush screen.
+                  </p>
+                  <Link
+                    to="/"
+                    className="mt-5 inline-block rounded-xl bg-[#7A5A44] px-5 py-2.5 text-sm font-semibold text-[#FFFAF1] transition hover:bg-[#AF734A]"
+                  >
+                    Back to Home
+                  </Link>
+                </div>
+              }
+            />
+          </Routes>
+        )}
+      </main>
+    </div>
   );
 }
 

@@ -15,7 +15,17 @@ export const registerUser = async (req, res) => {
     const rawName = req.body.name || req.body.username;
     const rawEmail = req.body.email;
     const password = req.body.password;
-    const requestedRole = req.body.role;
+    const requestedRole = req.body.role
+      ? String(req.body.role).trim().toUpperCase()
+      : "USER";
+
+    if (requestedRole !== "USER") {
+      return res.status(403).json({
+        success: false,
+        message:
+          "Public registration is restricted to USER accounts. Admin and Organizer accounts are provisioned via seed.",
+      });
+    }
 
     const name = typeof rawName === "string" ? rawName.trim() : "";
     const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
@@ -42,16 +52,11 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    const safeRole =
-      requestedRole === "MANAGEMENT" || requestedRole === "ORGANIZER"
-        ? requestedRole
-        : "USER";
-
     const user = await User.create({
       name,
       email,
       password,
-      role: safeRole,
+      role: "USER",
     });
 
     const token = generateToken(user);

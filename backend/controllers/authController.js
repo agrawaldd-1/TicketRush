@@ -23,7 +23,7 @@ export const registerUser = async (req, res) => {
       return res.status(403).json({
         success: false,
         message:
-          "Public registration is restricted to USER accounts. Admin and Organizer accounts are provisioned via seed.",
+          "Public registration is restricted to USER accounts. Admin and Management accounts are provisioned via seed.",
       });
     }
 

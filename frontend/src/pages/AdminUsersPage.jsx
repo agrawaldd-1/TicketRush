@@ -13,8 +13,8 @@ import {
   updateUserVerification,
 } from "../services/adminService.js";
 
-const ROLES = ["ALL", "USER", "MANAGEMENT", "ORGANIZER", "ADMIN"];
-const ASSIGNABLE_ROLES = ["USER", "MANAGEMENT", "ORGANIZER", "ADMIN"];
+const ROLES = ["ALL", "USER", "MANAGEMENT", "ADMIN"];
+const ASSIGNABLE_ROLES = ["USER", "MANAGEMENT", "ADMIN"];
 
 export default function AdminUsersPage() {
   const [roleFilter, setRoleFilter] = useState("ALL");

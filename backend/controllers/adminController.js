@@ -440,7 +440,7 @@ export const getAllUsers = async (req, res) => {
     const { role, isVerified, search } = req.query;
     const filter = {};
 
-    if (role && ["USER", "MANAGEMENT", "ORGANIZER", "ADMIN"].includes(String(role).toUpperCase())) {
+    if (role && ["USER", "MANAGEMENT", "ADMIN"].includes(String(role).toUpperCase())) {
       filter.role = String(role).toUpperCase();
     }
     if (isVerified === "true") filter.isVerified = true;
@@ -513,7 +513,7 @@ export const updateUserRole = async (req, res) => {
   try {
     const { id } = req.params;
     const nextRole = String(req.body?.role || "").toUpperCase();
-    const allowedRoles = ["USER", "MANAGEMENT", "ORGANIZER", "ADMIN"];
+    const allowedRoles = ["USER", "MANAGEMENT", "ADMIN"];
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ success: false, message: "Invalid user ID" });

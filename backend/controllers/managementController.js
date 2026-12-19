@@ -142,6 +142,8 @@ export const createBookMovie = async (req, res) => {
 
     const format = String(movieFormat || "2D").toUpperCase();
     const autoTimetable = [];
+    const validDocs = [];
+    const skippedTheaters = [];
 
     for (const doc of existingTheaters) {
       const reserved3D = (doc.reserved3DScreens || []).map((s) => s.trim());
@@ -170,21 +172,21 @@ export const createBookMovie = async (req, res) => {
       let assignedScreen = null;
       if (format === "3D") {
         if (reserved3D.length === 0) {
-          return res.status(400).json({
-            success: false,
-            message: `${doc.theaterName} has no screen preserved for 3D movies. 3D movie cannot be booked here.`,
+          skippedTheaters.push({
+            theaterName: doc.theaterName,
+            reason: "No preserved 3D screen",
           });
+          continue;
         }
         assignedScreen = reserved3D.find(
           (s) => !usedScreens.has(s.toLowerCase())
         );
         if (!assignedScreen) {
-          return res.status(409).json({
-            success: false,
-            message: `Preserved 3D screen (${reserved3D.join(
-              ", "
-            )}) in ${doc.theaterName} is not available on ${targetDate.toLocaleDateString()}. Movie cannot be booked.`,
+          skippedTheaters.push({
+            theaterName: doc.theaterName,
+            reason: `3D screen busy on ${targetDate.toLocaleDateString()}`,
           });
+          continue;
         }
       } else {
         const candidate2DScreens = allScreens.filter(
@@ -194,13 +196,15 @@ export const createBookMovie = async (req, res) => {
           (s) => !usedScreens.has(s.toLowerCase())
         );
         if (!assignedScreen) {
-          return res.status(409).json({
-            success: false,
-            message: `No 2D screen available in ${doc.theaterName} on ${targetDate.toLocaleDateString()} (3D screens are preserved for 3D). Movie cannot be booked.`,
+          skippedTheaters.push({
+            theaterName: doc.theaterName,
+            reason: `No 2D screen available on ${targetDate.toLocaleDateString()}`,
           });
+          continue;
         }
       }
 
+      validDocs.push(doc);
       const slots =
         doc.movieTimeSlots?.length > 0
           ? doc.movieTimeSlots
@@ -215,20 +219,31 @@ export const createBookMovie = async (req, res) => {
       }
     }
 
-    const normalizedTheaters = theaters.map((item) => {
-      const tid = String(item.theaterId || item._id || item);
-      const doc = theaterMap.get(tid);
-      const basePrice =
-        item.basePrice !== undefined && item.basePrice !== ""
-          ? Number(item.basePrice)
-          : Number(doc.averageMoviePrice || 0);
-      return {
-        theaterId: doc._id,
-        theaterName: doc.theaterName,
-        city: doc.city || "",
-        basePrice,
-      };
-    });
+    if (validDocs.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: `No eligible theaters available for ${format} on ${targetDate.toLocaleDateString()}.`,
+        skippedTheaters,
+      });
+    }
+
+    const validIds = new Set(validDocs.map((d) => d._id.toString()));
+    const normalizedTheaters = theaters
+      .filter((item) => validIds.has(String(item.theaterId || item._id || item)))
+      .map((item) => {
+        const tid = String(item.theaterId || item._id || item);
+        const doc = theaterMap.get(tid);
+        const basePrice =
+          item.basePrice !== undefined && item.basePrice !== ""
+            ? Number(item.basePrice)
+            : Number(doc.averageMoviePrice || 0);
+        return {
+          theaterId: doc._id,
+          theaterName: doc.theaterName,
+          city: doc.city || "",
+          basePrice,
+        };
+      });
 
     const bookMovie = await BookMovie.create({
       managementId: req.user.id,
@@ -247,9 +262,9 @@ export const createBookMovie = async (req, res) => {
       screenTimetable: autoTimetable,
     });
 
-    // Notify each selected theater's owner via email
+    // Notify each valid selected theater's owner via email
     const emailResults = await Promise.all(
-      existingTheaters.map((doc) => {
+      validDocs.map((doc) => {
         const to = doc.ownerEmail || doc.contactEmail;
         const matched = normalizedTheaters.find(
           (nt) => nt.theaterId.toString() === doc._id.toString()
@@ -273,8 +288,12 @@ export const createBookMovie = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "Movie timetable booked & theater owners notified",
+      message:
+        skippedTheaters.length > 0
+          ? `Movie booked in ${validDocs.length} theater(s) (${skippedTheaters.length} skipped without available ${format} screen) & owners notified`
+          : `Movie booked in ${validDocs.length} theater(s) & owners notified`,
       bookMovie,
+      skippedTheaters,
       emailResults,
     });
   } catch (error) {

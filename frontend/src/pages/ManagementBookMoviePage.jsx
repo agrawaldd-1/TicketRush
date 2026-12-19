@@ -77,13 +77,18 @@ export default function ManagementBookMoviePage() {
     };
   }, [reloadTick]);
 
-  // Filter theaters by selected cities (if any city checked; otherwise show all)
+  // Filter theaters by selected cities and 3D capability when 3D is chosen
   const visibleTheaters = useMemo(() => {
-    if (selectedCities.length === 0) return allTheaters;
-    return allTheaters.filter((t) =>
-      selectedCities.includes((t.city || "").toLowerCase())
-    );
-  }, [allTheaters, selectedCities]);
+    return allTheaters.filter((t) => {
+      const cityMatch =
+        selectedCities.length === 0 ||
+        selectedCities.includes((t.city || "").toLowerCase());
+      const formatMatch =
+        form.movieFormat !== "3D" ||
+        (Array.isArray(t.reserved3DScreens) && t.reserved3DScreens.length > 0);
+      return cityMatch && formatMatch;
+    });
+  }, [allTheaters, selectedCities, form.movieFormat]);
 
   const allCitiesSelected =
     cities.length > 0 && selectedCities.length === cities.length;

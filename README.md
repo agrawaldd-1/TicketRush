@@ -1,49 +1,59 @@
 # TicketRush — Full-Stack Event & Movie Ticket Booking Platform
 
-A full-stack MERN + Redis + BullMQ + Socket.IO ticketing platform designed for concurrent seat locking, section-based live event passes, idempotent Razorpay payment verification & webhooks, QR/PDF e-tickets, and Organizer/Admin analytics.
+A full-stack MERN ticketing platform with **Admin** platform governance, **Management** movie/event operations, **Cloudinary** media uploads (posters, trailers, cast portraits), **Nodemailer** email notifications, and **User** ticketing.
 
-## Key Capabilities
-- **Authentication & RBAC**: Register, login, JWT access + refresh tokens (`httpOnly` cookies & Bearer), bcryptjs hashing, forgot/reset password, and `USER` / `ORGANIZER` / `ADMIN` role guards.
-- **Movies vs Live Events**:
-  - **Movies (`SEATED`)**: Multi-theater & multi-showtime pricing with an interactive auditorium seat map.
-  - **Live Events (`STANDING`)**: Venue & session selector with zone/section pass selection (VIP Lounge, Fan Pit, Gold Deck, Silver Lawn).
-- **Concurrency & Seat Locking**: Atomic `ShowSeat` locking (`(showId, seatId)` unique index), Redis fast lock keys with TTL, BullMQ delayed expiry jobs + 60-second sweeper, and late-payment reconciliation.
-- **Payments & Digital Tickets**: Razorpay order creation, HMAC signature verification, duplicate-safe webhook processing (`webhookEventIds`), QR code generation, and downloadable PDFKit passes.
-- **Real-Time & Dashboards**: Socket.IO `show:inventory-updated` rooms, Organizer box-office analytics, and Admin governance (user roles, event approval queue, payment monitoring).
+## Roles & Capabilities
 
-## Dedicated Frontend Routes
-- `/` — Explore Movies & Live Events
-- `/events/:eventId` — Theater/Venue & Showtime Picker + Seat/Section Selection
-- `/checkout` — Countdown Lock Timer, Promo Codes (`RUSH15`, `BROWN10`), & Payment
-- `/my-tickets` — Digital Wallet, QR Preview & PDF Download
-- `/dashboard` — Organizer Analytics & Admin Governance
-- `/login` & `/register` — Account Authentication & Password Reset
+### 1. Admin (`ADMIN`)
+- **Dashboard (`/dashboard`)**: View all currently running movies (poster grid), scheduled movie releases, and booked live events.
+- **Revenue & Commission (`/admin/revenue`)**: View GMV, 10% platform commission, organizer payouts, and category-wise breakdown (`monthly`, `quarterly`, `half-yearly`, `yearly`).
+- **Book Theater (`/admin/book-theaters`)**: Register/book theaters with `noOfScreens`, `averageMoviePrice`, `noOfTimeSlots`, `noOfSeatArrangementsPerSection`, `noOfSeats`, `movieTimeSlots`, `reserved3DScreens`, and `ownerEmail`.
+- **Users, Events, Bookings & Payments**: Manage user verification/roles (`/admin/users`), events (`/admin/events`), bookings (`/admin/bookings`), and payments (`/admin/payments`).
+
+### 2. Management (`MANAGEMENT`)
+- **Dashboard (`/dashboard`)**: Shared live overview of all currently running movies, scheduled releases, and events.
+- **Create Movie (`/management/movies`)**: Upload movie poster, trailer video, and cast portraits + character names to **Cloudinary**; **Discontinue / Resume** running movies.
+- **Book Movie (`/management/book-movies`)**:
+  - Select from **Currently Running Movies** (`isRunning: true`).
+  - Checkbox-based **City** and **Theater** selection (`Select All` or individual uncheck) with per-theater editable base prices.
+  - **Day-Type Price Alter**: Normal Day, Release Date, or Special Day (e.g. 15th August).
+  - **2D / 3D Format & Auto-Screen Assignment**: Automatically assigns screens and `movieTimeSlots` from each registered theater, enforcing `reserved3DScreens` for 3D movies and same-day availability checks.
+  - Sends confirmation email via **Nodemailer** to each selected theater's `ownerEmail`.
+- **Event Booking (`/management/events`)**: Book Concerts, Standups, Festivals, etc. with `organizerEmail`, `city`, `venue`, Cloudinary poster, ticket price, total tickets, and event date, with automatic **Nodemailer** confirmation to the organizer.
+
+### 3. User (`USER`)
+- Public registration at `/register` (restricted to `USER` role) and login at `/login`.
 
 ## Quick Start (Local)
+
 ```powershell
-# 1. Seed MongoDB and start Backend
+# 1. Start Backend (from backend/)
 cd backend
 npm install
-npm run seed
+node utils/seedTheaters.js   # Seeds 122 theaters across Mumbai, Pune, and Nagpur
 npm run dev
 
-# 2. Start Frontend
+# 2. Start Frontend (from frontend/)
 cd frontend
 npm install
 npm run dev
 ```
 
-## Run Tests & Verification
-```powershell
-cd backend
-npm test
+> **Windows PowerShell note:** If `npm` is blocked by execution policy, use `npm.cmd` (e.g. `npm.cmd run dev`) or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-cd ../frontend
-npm run lint
-npm run build
+## Environment Variables (`backend/.env`)
+- `PORT`, `MONGO_URI`, `CLIENT_URL`
+- `JWT_SECRET`, `JWT_EXPIRES_IN`
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`
+
+## Verification
+```powershell
+cd frontend
+npm.cmd run build
 ```
 
-## Seeded Demo Accounts
-- **Customer**: `aarav@ticketrush.in` / `Password@123`
-- **Organizer**: `organizer@ticketrush.in` / `Password@123`
-- **Admin**: `admin@ticketrush.in` / `Password@123`
+## Seeded Accounts
+- **Admin:** `admin@ticketrush.in` / `Admin@12345`
+- **Management:** `management@ticketrush.in` / `Management@12345`
+- **User:** Register via `/register`

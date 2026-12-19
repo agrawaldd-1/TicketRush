@@ -15,6 +15,7 @@ import {
   createMovie,
   deleteMovie,
   getMovies,
+  toggleMovieStatus,
 } from "../services/managementService.js";
 
 const INITIAL_FORM = {
@@ -433,9 +434,20 @@ export default function ManagementCreateMoviePage() {
                       />
                     )}
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#3B271D]">
-                        {m.title}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-serif text-lg font-bold text-[#3B271D]">
+                          {m.title}
+                        </h3>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                            m.isRunning !== false
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {m.isRunning !== false ? "RUNNING" : "DISCONTINUED"}
+                        </span>
+                      </div>
                       <p className="text-xs text-[#7A5A44]">
                         {(m.language || []).join(", ")} ·{" "}
                         {(m.genre || []).join(", ")} · {m.durationMinutes} mins
@@ -447,16 +459,34 @@ export default function ManagementCreateMoviePage() {
                       )}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      await deleteMovie(m._id);
-                      setReloadTick((t) => t + 1);
-                    }}
-                    className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await toggleMovieStatus(m._id, {
+                          isRunning: m.isRunning === false,
+                        });
+                        setReloadTick((t) => t + 1);
+                      }}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                        m.isRunning !== false
+                          ? "border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                          : "border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                      }`}
+                    >
+                      {m.isRunning !== false ? "Discontinue" : "Resume"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await deleteMovie(m._id);
+                        setReloadTick((t) => t + 1);
+                      }}
+                      className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Trailer Video Player */}

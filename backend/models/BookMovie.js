@@ -48,6 +48,12 @@ const BookMovieSchema = new mongoose.Schema(
         "At least one theater must be selected",
       ],
     },
+    movieId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Movie",
+      required: [true, "Running movie selection is required"],
+      index: true,
+    },
     movieTitle: {
       type: String,
       required: [true, "Movie title is required"],

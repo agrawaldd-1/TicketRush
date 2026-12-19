@@ -62,6 +62,11 @@ const MovieSchema = new mongoose.Schema(
         "At least one cast member with image is required",
       ],
     },
+    isRunning: {
+      type: Boolean,
+      default: true,
+      index: true,
+    },
   },
   { timestamps: true }
 );

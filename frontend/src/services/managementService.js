@@ -64,8 +64,17 @@ export const createMovie = async (formData) => {
   return response.data;
 };
 
-export const getMovies = async () => {
-  const response = await api.get("/management/movies", authConfig());
+export const getMovies = async (params = {}) => {
+  const response = await api.get("/management/movies", authConfig(params));
+  return response.data;
+};
+
+export const toggleMovieStatus = async (id, data = {}) => {
+  const response = await api.patch(
+    `/management/movies/${id}/status`,
+    data,
+    authConfig()
+  );
   return response.data;
 };
 

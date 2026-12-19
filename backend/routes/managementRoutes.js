@@ -9,6 +9,7 @@ import {
   deleteManagementEvent,
   createMovie,
   getMovies,
+  toggleMovieStatus,
   deleteMovie,
 } from "../controllers/managementController.js";
 import { protect, authorize } from "../middleware/authMiddleware.js";
@@ -30,6 +31,7 @@ router.delete("/events/:id", deleteManagementEvent);
 
 router.post("/movies", uploadMovieMedia, createMovie);
 router.get("/movies", getMovies);
+router.patch("/movies/:id/status", toggleMovieStatus);
 router.delete("/movies/:id", deleteMovie);
 
 export default router;

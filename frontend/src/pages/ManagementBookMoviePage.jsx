@@ -13,6 +13,7 @@ import {
   createBookMovie,
   deleteBookMovie,
   getBookMovies,
+  getMovies,
   getRegisteredTheaters,
 } from "../services/managementService.js";
 import { formatINR } from "../utils/formatters.js";
@@ -28,7 +29,7 @@ const DAY_TYPES = [
 ];
 
 const INITIAL_FORM = {
-  movieTitle: "",
+  movieId: "",
   movieCategory: "NORMAL",
   bookDate: "",
   dayType: "NORMAL_DAY",
@@ -47,6 +48,7 @@ export default function ManagementBookMoviePage() {
 
   const [cities, setCities] = useState([]);
   const [allTheaters, setAllTheaters] = useState([]);
+  const [runningMovies, setRunningMovies] = useState([]);
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -55,14 +57,19 @@ export default function ManagementBookMoviePage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([getRegisteredTheaters(), getBookMovies()])
-      .then(([thRes, mvRes]) => {
+    Promise.all([
+      getRegisteredTheaters(),
+      getBookMovies(),
+      getMovies({ isRunning: true }),
+    ])
+      .then(([thRes, mvRes, runRes]) => {
         if (!active) return;
         const fetchedCities = thRes.cities || [];
         const fetchedTheaters = thRes.theaters || [];
         setCities(fetchedCities);
         setAllTheaters(fetchedTheaters);
         setMovies(mvRes.movies || []);
+        setRunningMovies(runRes.movies || []);
         setLoading(false);
       })
       .catch(() => {
@@ -196,7 +203,7 @@ export default function ManagementBookMoviePage() {
       const res = await createBookMovie({
         cities: selectedCities,
         theaters: theatersPayload,
-        movieTitle: form.movieTitle,
+        movieId: form.movieId,
         movieCategory: form.movieCategory,
         bookDate: form.bookDate,
         dayType: form.dayType,
@@ -416,18 +423,25 @@ export default function ManagementBookMoviePage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="mb-1 block text-xs font-bold text-[#3B271D]">
-                Movie Title *
+                Current Running Movie *
               </label>
-              <input
-                type="text"
+              <select
                 required
-                placeholder="e.g. Pushpa 2"
-                value={form.movieTitle}
-                onChange={(e) =>
-                  setForm({ ...form, movieTitle: e.target.value })
-                }
+                value={form.movieId}
+                onChange={(e) => setForm({ ...form, movieId: e.target.value })}
                 className="w-full rounded-xl border border-[#C0A891] bg-white px-3.5 py-2 text-sm"
-              />
+              >
+                <option value="">
+                  {runningMovies.length === 0
+                    ? "No running movies (create one first)"
+                    : "-- Select Running Movie --"}
+                </option>
+                {runningMovies.map((rm) => (
+                  <option key={rm._id} value={rm._id}>
+                    {rm.title}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="mb-1 block text-xs font-bold text-[#3B271D]">

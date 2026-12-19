@@ -62,7 +62,7 @@ export const createBookMovie = async (req, res) => {
     const {
       cities = [],
       theaters = [],
-      movieTitle,
+      movieId,
       movieCategory = "NORMAL",
       bookDate,
       dayType = "NORMAL_DAY",
@@ -74,13 +74,34 @@ export const createBookMovie = async (req, res) => {
     if (
       !Array.isArray(theaters) ||
       theaters.length === 0 ||
-      !movieTitle ||
+      !movieId ||
       !bookDate
     ) {
       return res.status(400).json({
         success: false,
         message:
-          "theaters (at least 1), movieTitle, and bookDate are required",
+          "theaters (at least 1), movieId, and bookDate are required",
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(movieId)) {
+      return res.status(400).json({ success: false, message: "Invalid movieId" });
+    }
+
+    const selectedMovie = await Movie.findOne({
+      _id: movieId,
+      managementId: req.user.id,
+    });
+    if (!selectedMovie) {
+      return res.status(404).json({
+        success: false,
+        message: "Selected movie not found",
+      });
+    }
+    if (!selectedMovie.isRunning) {
+      return res.status(400).json({
+        success: false,
+        message: `"${selectedMovie.title}" has been discontinued and cannot be booked.`,
       });
     }
 
@@ -181,7 +202,8 @@ export const createBookMovie = async (req, res) => {
         ? cities.map((c) => String(c).trim().toLowerCase()).filter(Boolean)
         : [],
       theaters: normalizedTheaters,
-      movieTitle: String(movieTitle).trim(),
+      movieId: selectedMovie._id,
+      movieTitle: selectedMovie.title,
       movieCategory,
       bookDate: new Date(bookDate),
       dayType,
@@ -543,7 +565,11 @@ export const createMovie = async (req, res) => {
  */
 export const getMovies = async (req, res) => {
   try {
-    const movies = await Movie.find({ managementId: req.user.id }).sort({
+    const filter = { managementId: req.user.id };
+    if (req.query.isRunning === "true") filter.isRunning = true;
+    if (req.query.isRunning === "false") filter.isRunning = false;
+
+    const movies = await Movie.find(filter).sort({
       createdAt: -1,
     });
     return res.status(200).json({
@@ -553,6 +579,43 @@ export const getMovies = async (req, res) => {
     });
   } catch (error) {
     console.error("getMovies error:", error);
+    return res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
+
+/**
+ * Discontinue or Resume a Movie
+ * PATCH /api/v1/management/movies/:id/status
+ */
+export const toggleMovieStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: "Invalid movie ID" });
+    }
+
+    const movie = await Movie.findOne({ _id: id, managementId: req.user.id });
+    if (!movie) {
+      return res.status(404).json({ success: false, message: "Movie not found" });
+    }
+
+    const nextRunning =
+      req.body.isRunning !== undefined
+        ? Boolean(req.body.isRunning)
+        : !movie.isRunning;
+
+    movie.isRunning = nextRunning;
+    await movie.save();
+
+    return res.status(200).json({
+      success: true,
+      message: nextRunning
+        ? `"${movie.title}" is now RUNNING`
+        : `"${movie.title}" has been DISCONTINUED`,
+      movie,
+    });
+  } catch (error) {
+    console.error("toggleMovieStatus error:", error);
     return res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };

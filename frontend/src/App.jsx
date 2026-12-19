@@ -5,17 +5,16 @@ import api from "./services/api.js";
 import { getProfile } from "./services/authService.js";
 import Navbar from "./components/Navbar.jsx";
 import AdminGuard from "./components/AdminGuard.jsx";
+import OrganizerGuard from "./components/OrganizerGuard.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import AdminRevenuePage from "./pages/AdminRevenuePage.jsx";
 import AdminVenuesPage from "./pages/AdminVenuesPage.jsx";
-import AdminBookTheaterPage from "./pages/AdminBookTheaterPage.jsx";
+import OrganizerBookTheaterPage from "./pages/OrganizerBookTheaterPage.jsx";
 import AdminActivityPage from "./pages/AdminActivityPage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
-import AdminEventsPage from "./pages/AdminEventsPage.jsx";
-import AdminBookingsPage from "./pages/AdminBookingsPage.jsx";
 import AdminPaymentsPage from "./pages/AdminPaymentsPage.jsx";
 
 export function App() {
@@ -121,11 +120,11 @@ export function App() {
               }
             />
             <Route
-              path="/admin/book-theaters"
+              path="/organizer/book-theaters"
               element={
-                <AdminGuard currentUser={currentUser}>
-                  <AdminBookTheaterPage />
-                </AdminGuard>
+                <OrganizerGuard currentUser={currentUser}>
+                  <OrganizerBookTheaterPage />
+                </OrganizerGuard>
               }
             />
             <Route
@@ -141,22 +140,6 @@ export function App() {
               element={
                 <AdminGuard currentUser={currentUser}>
                   <AdminUsersPage />
-                </AdminGuard>
-              }
-            />
-            <Route
-              path="/admin/events"
-              element={
-                <AdminGuard currentUser={currentUser}>
-                  <AdminEventsPage />
-                </AdminGuard>
-              }
-            />
-            <Route
-              path="/admin/bookings"
-              element={
-                <AdminGuard currentUser={currentUser}>
-                  <AdminBookingsPage />
                 </AdminGuard>
               }
             />

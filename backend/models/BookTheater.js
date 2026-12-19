@@ -59,8 +59,8 @@ const BookTheaterSchema = new mongoose.Schema(
       min: [1, "At least 1 seat is required"],
     },
 
-    // Detailed optional breakdowns & admin theater-booking metadata
-    adminId: {
+    // Detailed optional breakdowns & organizer theater-booking metadata
+    organizerId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,

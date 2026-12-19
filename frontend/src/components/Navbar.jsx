@@ -7,8 +7,6 @@ import {
   Clapperboard,
   BarChart3,
   Users,
-  Film,
-  Ticket,
   CreditCard,
   User,
   LogIn,
@@ -19,6 +17,7 @@ import { TicketRushLogo } from "./BrandMark";
 
 export default function Navbar({ currentUser, onLogout }) {
   const isAdmin = currentUser?.role === "ADMIN";
+  const isOrganizer = currentUser?.role === "ORGANIZER";
 
   const navLinkClass = ({ isActive }) =>
     `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold no-underline transition whitespace-nowrap ${
@@ -54,10 +53,6 @@ export default function Navbar({ currentUser, onLogout }) {
                 <Building2 size={14} />
                 Venues
               </NavLink>
-              <NavLink to="/admin/book-theaters" className={navLinkClass}>
-                <Clapperboard size={14} />
-                Book Theater
-              </NavLink>
               <NavLink to="/admin/activity" className={navLinkClass}>
                 <BarChart3 size={14} />
                 Activity
@@ -66,19 +61,18 @@ export default function Navbar({ currentUser, onLogout }) {
                 <Users size={14} />
                 Users
               </NavLink>
-              <NavLink to="/admin/events" className={navLinkClass}>
-                <Film size={14} />
-                Events
-              </NavLink>
-              <NavLink to="/admin/bookings" className={navLinkClass}>
-                <Ticket size={14} />
-                Bookings
-              </NavLink>
               <NavLink to="/admin/payments" className={navLinkClass}>
                 <CreditCard size={14} />
                 Payments
               </NavLink>
             </>
+          )}
+
+          {isOrganizer && (
+            <NavLink to="/organizer/book-theaters" className={navLinkClass}>
+              <Clapperboard size={14} />
+              Book Theater
+            </NavLink>
           )}
 
           {currentUser && (

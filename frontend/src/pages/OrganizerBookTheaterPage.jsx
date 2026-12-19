@@ -12,11 +12,12 @@ import {
   Armchair,
 } from "lucide-react";
 import {
+  getAvailableTheaters,
   createBookTheater,
   deleteBookTheater,
   getBookTheaters,
   updateBookTheater,
-} from "../services/adminService.js";
+} from "../services/organizerService.js";
 import { formatINR } from "../utils/formatters.js";
 
 const SCREEN_FORMATS = ["2D", "3D", "IMAX", "4DX", "DOLBY_ATMOS"];
@@ -29,6 +30,7 @@ const BOOKING_STATUSES = [
 ];
 
 const INITIAL_FORM = {
+  venueId: "",
   theaterName: "",
   city: "",
   address: "",
@@ -45,12 +47,13 @@ const INITIAL_FORM = {
   notes: "",
 };
 
-export default function AdminBookTheaterPage() {
+export default function OrganizerBookTheaterPage() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [formMessage, setFormMessage] = useState({ type: "", text: "" });
 
   const [theaters, setTheaters] = useState([]);
+  const [availableTheaters, setAvailableTheaters] = useState([]);
   const [summary, setSummary] = useState({
     totalTheaters: 0,
     totalScreens: 0,
@@ -62,6 +65,20 @@ export default function AdminBookTheaterPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    getAvailableTheaters()
+      .then((res) => {
+        if (active) setAvailableTheaters(res.theaters || []);
+      })
+      .catch(() => {
+        if (active) setAvailableTheaters([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -97,6 +114,27 @@ export default function AdminBookTheaterPage() {
     };
   }, [search, statusFilter, reloadTick]);
 
+  const handleSelectTheater = (venueId) => {
+    const selected = availableTheaters.find((v) => v._id === venueId);
+    if (!selected) {
+      setForm((prev) => ({
+        ...prev,
+        venueId: "",
+        theaterName: "",
+        city: "",
+        address: "",
+      }));
+      return;
+    }
+    setForm((prev) => ({
+      ...prev,
+      venueId: selected._id,
+      theaterName: selected.name,
+      city: selected.city || "",
+      address: selected.address || "",
+    }));
+  };
+
   const toggleFormat = (fmt) => {
     setForm((prev) => {
       const exists = prev.screenFormats.includes(fmt);
@@ -121,6 +159,7 @@ export default function AdminBookTheaterPage() {
 
     try {
       const payload = {
+        venueId: form.venueId || null,
         theaterName: form.theaterName.trim(),
         city: form.city.trim(),
         address: form.address.trim(),
@@ -186,7 +225,7 @@ export default function AdminBookTheaterPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#AF734A]">
-            Admin Theater Booking
+            Organizer Theater Booking
           </p>
           <h1 className="mt-1 font-serif text-3xl font-bold text-[#3B271D]">
             Book Theater & Screen Configuration
@@ -258,18 +297,25 @@ export default function AdminBookTheaterPage() {
           <div className="space-y-4">
             <div>
               <label className="mb-1 block text-xs font-bold text-[#3B271D]">
-                Theater Name *
+                Select Registered Theater *
               </label>
-              <input
-                type="text"
+              <select
                 required
-                value={form.theaterName}
-                onChange={(e) =>
-                  setForm({ ...form, theaterName: e.target.value })
-                }
-                placeholder="e.g. PVR IMAX Grand Mall"
+                value={form.venueId}
+                onChange={(e) => handleSelectTheater(e.target.value)}
                 className="w-full rounded-xl border border-[#C0A891] bg-white px-3.5 py-2 text-sm text-[#3B271D] focus:border-[#AF734A] focus:outline-none"
-              />
+              >
+                <option value="">
+                  {availableTheaters.length === 0
+                    ? "No listed theaters available (Admin must register first)"
+                    : "-- Choose an Admin-registered theater --"}
+                </option>
+                {availableTheaters.map((v) => (
+                  <option key={v._id} value={v._id}>
+                    {v.name} — {v.city} ({v.marketTier})
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -279,10 +325,10 @@ export default function AdminBookTheaterPage() {
                 </label>
                 <input
                   type="text"
+                  readOnly
                   value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="mumbai"
-                  className="w-full rounded-xl border border-[#C0A891] bg-white px-3.5 py-2 text-sm text-[#3B271D] focus:border-[#AF734A] focus:outline-none"
+                  placeholder="Auto-filled from theater"
+                  className="w-full rounded-xl border border-[#C0A891] bg-[#EFE0BB]/30 px-3.5 py-2 text-sm text-[#7A5A44] focus:outline-none"
                 />
               </div>
               <div>

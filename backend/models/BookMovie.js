@@ -65,6 +65,12 @@ const BookMovieSchema = new mongoose.Schema(
       required: true,
       default: "NORMAL",
     },
+    movieFormat: {
+      type: String,
+      enum: ["2D", "3D"],
+      required: true,
+      default: "2D",
+    },
     bookDate: {
       type: Date,
       required: [true, "Book date is required"],
@@ -88,13 +94,10 @@ const BookMovieSchema = new mongoose.Schema(
       min: [0.5, "Price multiplier must be at least 0.5"],
       default: 1.0,
     },
-    // Screen-wise 2D / 3D timetable
+    // Auto-assigned screen & theater time slots
     screenTimetable: {
       type: [ScreenSlotSchema],
-      validate: [
-        (val) => Array.isArray(val) && val.length > 0,
-        "At least one screen timetable entry is required",
-      ],
+      default: [],
     },
   },
   { timestamps: true }

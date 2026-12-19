@@ -4,7 +4,6 @@ import {
   Film,
   Loader2,
   MapPin,
-  Plus,
   PlusCircle,
   Sparkles,
   Trash2,
@@ -31,6 +30,7 @@ const DAY_TYPES = [
 const INITIAL_FORM = {
   movieId: "",
   movieCategory: "NORMAL",
+  movieFormat: "2D",
   bookDate: "",
   dayType: "NORMAL_DAY",
   specialDayLabel: "",
@@ -42,9 +42,6 @@ export default function ManagementBookMoviePage() {
   const [selectedCities, setSelectedCities] = useState([]);
   // Map of theaterId -> custom basePrice string
   const [selectedTheaters, setSelectedTheaters] = useState({});
-  const [screenTimetable, setScreenTimetable] = useState([
-    { screenNumber: "Screen 1", format: "2D", timeSlot: "10:00 AM" },
-  ]);
 
   const [cities, setCities] = useState([]);
   const [allTheaters, setAllTheaters] = useState([]);
@@ -157,30 +154,9 @@ export default function ManagementBookMoviePage() {
     }));
   };
 
-  const addScreenSlot = () => {
-    setScreenTimetable((prev) => [
-      ...prev,
-      {
-        screenNumber: `Screen ${prev.length + 1}`,
-        format: "2D",
-        timeSlot: "01:30 PM",
-      },
-    ]);
-  };
-
-  const updateSlot = (idx, key, val) => {
-    setScreenTimetable((prev) =>
-      prev.map((row, i) => (i === idx ? { ...row, [key]: val } : row))
-    );
-  };
-
-  const removeSlot = (idx) => {
-    setScreenTimetable((prev) =>
-      prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev
-    );
-  };
-
-  const selectedEntries = Object.entries(selectedTheaters);
+  const selectedEntries = visibleTheaters
+    .filter((t) => selectedTheaters[t._id] !== undefined)
+    .map((t) => [t._id, selectedTheaters[t._id]]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -205,11 +181,11 @@ export default function ManagementBookMoviePage() {
         theaters: theatersPayload,
         movieId: form.movieId,
         movieCategory: form.movieCategory,
+        movieFormat: form.movieFormat,
         bookDate: form.bookDate,
         dayType: form.dayType,
         specialDayLabel: form.specialDayLabel,
         priceMultiplier: Number(form.priceMultiplier),
-        screenTimetable,
       });
       setMsg({
         type: "success",
@@ -218,9 +194,6 @@ export default function ManagementBookMoviePage() {
       setForm(INITIAL_FORM);
       setSelectedCities([]);
       setSelectedTheaters({});
-      setScreenTimetable([
-        { screenNumber: "Screen 1", format: "2D", timeSlot: "10:00 AM" },
-      ]);
       setReloadTick((t) => t + 1);
     } catch (err) {
       setMsg({
@@ -401,6 +374,7 @@ export default function ManagementBookMoviePage() {
                             <input
                               type="number"
                               min="0"
+                              step="any"
                               value={customPrice}
                               onChange={(e) =>
                                 updateTheaterPrice(t._id, e.target.value)
@@ -521,57 +495,32 @@ export default function ManagementBookMoviePage() {
             </div>
           </div>
 
-          {/* Screen Timetable */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-[#3B271D]">
-                Screen Timetable (2D / 3D) *
-              </label>
-              <button
-                type="button"
-                onClick={addScreenSlot}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#EFE0BB] px-2.5 py-1 text-xs font-bold text-[#3B271D]"
-              >
-                <Plus className="h-3.5 w-3.5" /> Add Screen
-              </button>
-            </div>
-            {screenTimetable.map((slot, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2 items-center">
-                <input
-                  type="text"
-                  required
-                  placeholder="Screen 1"
-                  value={slot.screenNumber}
-                  onChange={(e) =>
-                    updateSlot(idx, "screenNumber", e.target.value)
-                  }
-                  className="col-span-4 rounded-xl border border-[#C0A891] bg-white px-2.5 py-1.5 text-xs"
-                />
-                <select
-                  value={slot.format}
-                  onChange={(e) => updateSlot(idx, "format", e.target.value)}
-                  className="col-span-3 rounded-xl border border-[#C0A891] bg-white px-2 py-1.5 text-xs font-bold"
-                >
-                  <option value="2D">2D</option>
-                  <option value="3D">3D</option>
-                </select>
-                <input
-                  type="text"
-                  required
-                  placeholder="10:00 AM"
-                  value={slot.timeSlot}
-                  onChange={(e) => updateSlot(idx, "timeSlot", e.target.value)}
-                  className="col-span-4 rounded-xl border border-[#C0A891] bg-white px-2.5 py-1.5 text-xs"
-                />
+          {/* Movie Format (2D / 3D) */}
+          <div className="rounded-xl border border-[#C0A891]/70 bg-white p-3.5 space-y-2">
+            <label className="block text-xs font-bold text-[#3B271D]">
+              Movie Format (2D / 3D) *
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {["2D", "3D"].map((fmt) => (
                 <button
+                  key={fmt}
                   type="button"
-                  onClick={() => removeSlot(idx)}
-                  className="col-span-1 text-red-600 hover:text-red-800"
+                  onClick={() => setForm({ ...form, movieFormat: fmt })}
+                  className={`rounded-xl py-2 text-xs font-bold transition ${
+                    form.movieFormat === fmt
+                      ? "bg-[#7A5A44] text-[#FFFAF1]"
+                      : "border border-[#C0A891] bg-[#FFFAF1] text-[#7A5A44]"
+                  }`}
                 >
-                  <Trash2 className="h-4 w-4" />
+                  {fmt} Movie
                 </button>
-              </div>
-            ))}
+              ))}
+            </div>
+            <p className="text-[11px] text-[#7A5A44]">
+              Screens & time slots are auto-assigned from each registered
+              theater (3D uses preserved 3D screens only; if unavailable on{" "}
+              {form.bookDate || "selected date"}, booking is blocked).
+            </p>
           </div>
 
           <button

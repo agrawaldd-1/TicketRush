@@ -64,11 +64,11 @@ export const createBookMovie = async (req, res) => {
       theaters = [],
       movieId,
       movieCategory = "NORMAL",
+      movieFormat = "2D",
       bookDate,
       dayType = "NORMAL_DAY",
       specialDayLabel = "",
       priceMultiplier = 1.0,
-      screenTimetable = [],
     } = req.body;
 
     if (
@@ -114,7 +114,7 @@ export const createBookMovie = async (req, res) => {
     const existingTheaters = await BookTheater.find({
       _id: { $in: theaterIds },
     }).select(
-      "theaterName city averageMoviePrice reserved3DScreens ownerEmail contactEmail"
+      "theaterName city noOfScreens averageMoviePrice movieTimeSlots reserved3DScreens ownerEmail contactEmail"
     );
 
     if (existingTheaters.length !== theaterIds.length) {
@@ -128,7 +128,7 @@ export const createBookMovie = async (req, res) => {
       existingTheaters.map((doc) => [doc._id.toString(), doc])
     );
 
-    // Validate 3D reserved screens & same-day screen/timeslot availability
+    // Auto-assign screen & theater timeSlots, enforcing 3D screen preservation
     const targetDate = new Date(bookDate);
     const dayStart = new Date(targetDate);
     dayStart.setHours(0, 0, 0, 0);
@@ -140,44 +140,78 @@ export const createBookMovie = async (req, res) => {
       bookDate: { $gte: dayStart, $lte: dayEnd },
     }).select("movieTitle theaters.theaterId screenTimetable");
 
-    for (const doc of existingTheaters) {
-      const reserved3D = (doc.reserved3DScreens || []).map((s) =>
-        s.toLowerCase()
-      );
-      for (const slot of screenTimetable) {
-        const slotScreen = String(slot.screenNumber || "").trim();
-        const slotTime = String(slot.timeSlot || "").trim();
+    const format = String(movieFormat || "2D").toUpperCase();
+    const autoTimetable = [];
 
-        if (
-          slot.format === "3D" &&
-          reserved3D.length > 0 &&
-          !reserved3D.includes(slotScreen.toLowerCase())
-        ) {
+    for (const doc of existingTheaters) {
+      const reserved3D = (doc.reserved3DScreens || []).map((s) => s.trim());
+      const reserved3DLower = reserved3D.map((s) => s.toLowerCase());
+      const allScreens = Array.from(
+        { length: Math.max(1, Number(doc.noOfScreens || 1)) },
+        (_, i) => `Screen ${i + 1}`
+      );
+
+      // Screens already booked in this theater on targetDate
+      const usedScreens = new Set();
+      for (const bm of sameDayBookings) {
+        const hasTheater = bm.theaters.some(
+          (t) => t.theaterId.toString() === doc._id.toString()
+        );
+        if (hasTheater) {
+          for (const slot of bm.screenTimetable || []) {
+            if (slot.screenNumber) {
+              const screenOnly = slot.screenNumber.split("—").pop().trim().toLowerCase();
+              usedScreens.add(screenOnly);
+            }
+          }
+        }
+      }
+
+      let assignedScreen = null;
+      if (format === "3D") {
+        if (reserved3D.length === 0) {
           return res.status(400).json({
             success: false,
-            message: `${doc.theaterName} preserves [${doc.reserved3DScreens.join(
-              ", "
-            )}] for 3D movies. Please assign 3D to a reserved 3D screen.`,
+            message: `${doc.theaterName} has no screen preserved for 3D movies. 3D movie cannot be booked here.`,
           });
         }
-
-        const conflict = sameDayBookings.find(
-          (bm) =>
-            bm.theaters.some(
-              (t) => t.theaterId.toString() === doc._id.toString()
-            ) &&
-            bm.screenTimetable.some(
-              (s) =>
-                s.screenNumber.toLowerCase() === slotScreen.toLowerCase() &&
-                s.timeSlot.toLowerCase() === slotTime.toLowerCase()
-            )
+        assignedScreen = reserved3D.find(
+          (s) => !usedScreens.has(s.toLowerCase())
         );
-        if (conflict) {
+        if (!assignedScreen) {
           return res.status(409).json({
             success: false,
-            message: `${slotScreen} at ${slotTime} in ${doc.theaterName} is already booked on ${targetDate.toLocaleDateString()} for "${conflict.movieTitle}". Choose another screen or time slot.`,
+            message: `Preserved 3D screen (${reserved3D.join(
+              ", "
+            )}) in ${doc.theaterName} is not available on ${targetDate.toLocaleDateString()}. Movie cannot be booked.`,
           });
         }
+      } else {
+        const candidate2DScreens = allScreens.filter(
+          (s) => !reserved3DLower.includes(s.toLowerCase())
+        );
+        assignedScreen = candidate2DScreens.find(
+          (s) => !usedScreens.has(s.toLowerCase())
+        );
+        if (!assignedScreen) {
+          return res.status(409).json({
+            success: false,
+            message: `No 2D screen available in ${doc.theaterName} on ${targetDate.toLocaleDateString()} (3D screens are preserved for 3D). Movie cannot be booked.`,
+          });
+        }
+      }
+
+      const slots =
+        doc.movieTimeSlots?.length > 0
+          ? doc.movieTimeSlots
+          : ["10:00", "13:15", "16:30", "19:45"];
+
+      for (const tSlot of slots) {
+        autoTimetable.push({
+          screenNumber: `${doc.theaterName} — ${assignedScreen}`,
+          format,
+          timeSlot: tSlot,
+        });
       }
     }
 
@@ -205,11 +239,12 @@ export const createBookMovie = async (req, res) => {
       movieId: selectedMovie._id,
       movieTitle: selectedMovie.title,
       movieCategory,
+      movieFormat: format,
       bookDate: new Date(bookDate),
       dayType,
       specialDayLabel: String(specialDayLabel || "").trim(),
       priceMultiplier: Number(priceMultiplier || 1.0),
-      screenTimetable,
+      screenTimetable: autoTimetable,
     });
 
     // Notify each selected theater's owner via email
@@ -222,14 +257,16 @@ export const createBookMovie = async (req, res) => {
         const finalP = Math.round(
           Number(matched?.basePrice || 0) * Number(priceMultiplier || 1.0)
         );
+        const theaterSlots = autoTimetable
+          .filter((s) => s.screenNumber.startsWith(doc.theaterName))
+          .map((s) => `${s.screenNumber} (${s.format}) - ${s.timeSlot}`)
+          .join(", ");
         return sendEmail({
           to,
-          subject: `Movie Release Scheduled: ${bookMovie.movieTitle} at ${doc.theaterName}`,
-          text: `Hello,\n\n"${bookMovie.movieTitle}" (${bookMovie.movieCategory}) has been scheduled at ${doc.theaterName} on ${new Date(
+          subject: `Movie Release Scheduled: ${bookMovie.movieTitle} (${format}) at ${doc.theaterName}`,
+          text: `Hello,\n\n"${bookMovie.movieTitle}" (${bookMovie.movieCategory}, ${format}) has been scheduled at ${doc.theaterName} on ${new Date(
             bookMovie.bookDate
-          ).toLocaleDateString()}.\nTicket Price: ₹${finalP}\nTimetable: ${screenTimetable
-            .map((s) => `${s.screenNumber} (${s.format}) - ${s.timeSlot}`)
-            .join(", ")}\n\nRegards,\nTicketRush Management`,
+          ).toLocaleDateString()}.\nTicket Price: ₹${finalP}\nTimetable: ${theaterSlots}\n\nRegards,\nTicketRush Management`,
         });
       })
     );

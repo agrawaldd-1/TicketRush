@@ -12,6 +12,10 @@ import {
   updateEventApproval,
   getAllBookingsForAdmin,
   getAllPaymentsForAdmin,
+  createBookTheater,
+  getBookTheaters,
+  updateBookTheater,
+  deleteBookTheater,
 } from "../controllers/adminController.js";
 import { protect, authorize } from "../middleware/authMiddleware.js";
 
@@ -34,5 +38,10 @@ router.patch("/events/:id/approval", updateEventApproval);
 
 router.get("/bookings", getAllBookingsForAdmin);
 router.get("/payments", getAllPaymentsForAdmin);
+
+router.post("/book-theaters", createBookTheater);
+router.get("/book-theaters", getBookTheaters);
+router.patch("/book-theaters/:id", updateBookTheater);
+router.delete("/book-theaters/:id", deleteBookTheater);
 
 export default router;

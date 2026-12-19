@@ -1,7 +1,21 @@
 import mongoose from "mongoose";
+import cloudinary from "../config/cloudinary.js";
 import { BookMovie } from "../models/BookMovie.js";
 import { BookTheater } from "../models/BookTheater.js";
 import { ManagementEvent } from "../models/ManagementEvent.js";
+import { Movie } from "../models/Movie.js";
+
+const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
+  new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder, resource_type: resourceType },
+      (error, result) => {
+        if (error) return reject(error);
+        return resolve(result.secure_url);
+      }
+    );
+    stream.end(buffer);
+  });
 
 /**
  * Get Admin-booked theaters for Management to select when booking a movie
@@ -266,6 +280,191 @@ export const deleteManagementEvent = async (req, res) => {
     });
   } catch (error) {
     console.error("deleteManagementEvent error:", error);
+    return res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
+
+/**
+ * Create Movie with Cloudinary Trailer & Cast Images
+ * POST /api/v1/management/movies
+ */
+export const createMovie = async (req, res) => {
+  try {
+    const {
+      title,
+      description = "",
+      language = "Hindi",
+      genre = "",
+      durationMinutes = 140,
+      releaseDate = "",
+      trailerUrl: rawTrailerUrl = "",
+      posterUrl: rawPosterUrl = "",
+    } = req.body;
+
+    if (!title || !String(title).trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Movie title is required",
+      });
+    }
+
+    let parsedCast = [];
+    if (req.body.cast) {
+      try {
+        parsedCast =
+          typeof req.body.cast === "string"
+            ? JSON.parse(req.body.cast)
+            : req.body.cast;
+      } catch {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid cast JSON format",
+        });
+      }
+    }
+
+    if (!Array.isArray(parsedCast) || parsedCast.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one cast member (actor & character) is required",
+      });
+    }
+
+    const posterFile = req.files?.poster?.[0];
+    const trailerFile = req.files?.trailer?.[0];
+    const castFiles = req.files?.castImages || [];
+
+    // Upload Poster to Cloudinary if file provided
+    let posterUrl = String(rawPosterUrl || "").trim();
+    if (posterFile) {
+      posterUrl = await uploadBufferToCloudinary(
+        posterFile.buffer,
+        "ticketrush/posters",
+        "image"
+      );
+    }
+
+    // Upload Trailer Video to Cloudinary if file provided
+    let trailerUrl = String(rawTrailerUrl || "").trim();
+    if (trailerFile) {
+      trailerUrl = await uploadBufferToCloudinary(
+        trailerFile.buffer,
+        "ticketrush/trailers",
+        "video"
+      );
+    }
+
+    if (!trailerUrl) {
+      return res.status(400).json({
+        success: false,
+        message: "Movie trailer video or trailer URL is required",
+      });
+    }
+
+    // Upload each cast member's image to Cloudinary
+    const castWithImages = [];
+    let fileCursor = 0;
+    for (const member of parsedCast) {
+      let imageUrl = String(member.imageUrl || "").trim();
+      if (member.hasFile && castFiles[fileCursor]) {
+        imageUrl = await uploadBufferToCloudinary(
+          castFiles[fileCursor].buffer,
+          "ticketrush/cast",
+          "image"
+        );
+        fileCursor += 1;
+      }
+      if (!member.actorName || !member.characterName || !imageUrl) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Every cast member needs actorName, characterName, and an image",
+        });
+      }
+      castWithImages.push({
+        actorName: String(member.actorName).trim(),
+        characterName: String(member.characterName).trim(),
+        imageUrl,
+      });
+    }
+
+    const movie = await Movie.create({
+      managementId: req.user.id,
+      title: String(title).trim(),
+      description: String(description || "").trim(),
+      language: String(language || "Hindi")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+      genre: String(genre || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+      durationMinutes: Number(durationMinutes || 140),
+      releaseDate: releaseDate ? new Date(releaseDate) : null,
+      posterUrl,
+      trailerUrl,
+      cast: castWithImages,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Movie created with Cloudinary media!",
+      movie,
+    });
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+    console.error("createMovie error:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Internal Server Error",
+    });
+  }
+};
+
+/**
+ * GET /api/v1/management/movies
+ */
+export const getMovies = async (req, res) => {
+  try {
+    const movies = await Movie.find({ managementId: req.user.id }).sort({
+      createdAt: -1,
+    });
+    return res.status(200).json({
+      success: true,
+      count: movies.length,
+      movies,
+    });
+  } catch (error) {
+    console.error("getMovies error:", error);
+    return res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
+
+/**
+ * DELETE /api/v1/management/movies/:id
+ */
+export const deleteMovie = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: "Invalid movie ID" });
+    }
+    const deleted = await Movie.findOneAndDelete({
+      _id: id,
+      managementId: req.user.id,
+    });
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: "Movie not found" });
+    }
+    return res.status(200).json({
+      success: true,
+      message: "Movie deleted successfully",
+    });
+  } catch (error) {
+    console.error("deleteMovie error:", error);
     return res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };

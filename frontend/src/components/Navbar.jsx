@@ -10,6 +10,7 @@ import {
   Ticket,
   CreditCard,
   Mic2,
+  Video,
   User,
   LogIn,
   UserPlus,
@@ -80,6 +81,10 @@ export default function Navbar({ currentUser, onLogout }) {
 
           {isManagement && (
             <>
+              <NavLink to="/management/movies" className={navLinkClass}>
+                <Video size={14} />
+                Create Movie
+              </NavLink>
               <NavLink to="/management/book-movies" className={navLinkClass}>
                 <Film size={14} />
                 Book Movie

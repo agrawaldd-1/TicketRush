@@ -45,3 +45,24 @@ export const deleteManagementEvent = async (id) => {
   const response = await api.delete(`/management/events/${id}`, authConfig());
   return response.data;
 };
+
+export const createMovie = async (formData) => {
+  const token = localStorage.getItem("token");
+  const response = await api.post("/management/movies", formData, {
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return response.data;
+};
+
+export const getMovies = async () => {
+  const response = await api.get("/management/movies", authConfig());
+  return response.data;
+};
+
+export const deleteMovie = async (id) => {
+  const response = await api.delete(`/management/movies/${id}`, authConfig());
+  return response.data;
+};

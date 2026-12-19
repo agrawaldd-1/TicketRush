@@ -19,6 +19,7 @@ import AdminBookingsPage from "./pages/AdminBookingsPage.jsx";
 import AdminPaymentsPage from "./pages/AdminPaymentsPage.jsx";
 import ManagementBookMoviePage from "./pages/ManagementBookMoviePage.jsx";
 import ManagementEventsPage from "./pages/ManagementEventsPage.jsx";
+import ManagementCreateMoviePage from "./pages/ManagementCreateMoviePage.jsx";
 
 export function App() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -175,6 +176,14 @@ export function App() {
               element={
                 <ManagementGuard currentUser={currentUser}>
                   <ManagementEventsPage />
+                </ManagementGuard>
+              }
+            />
+            <Route
+              path="/management/movies"
+              element={
+                <ManagementGuard currentUser={currentUser}>
+                  <ManagementCreateMoviePage />
                 </ManagementGuard>
               }
             />

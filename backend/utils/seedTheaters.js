@@ -30,6 +30,8 @@ const seedTheaters = async () => {
   const docs = theaters.map((t) => ({
     ...t,
     adminId: admin._id,
+    ownerEmail: t.ownerEmail || "agrawaldd.07@gmail.com",
+    contactEmail: t.contactEmail || "agrawaldd.07@gmail.com",
   }));
 
   const inserted = await BookTheater.insertMany(docs);

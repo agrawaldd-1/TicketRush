@@ -12,7 +12,6 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import AdminRevenuePage from "./pages/AdminRevenuePage.jsx";
 import AdminBookTheaterPage from "./pages/AdminBookTheaterPage.jsx";
-import AdminActivityPage from "./pages/AdminActivityPage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import AdminEventsPage from "./pages/AdminEventsPage.jsx";
 import AdminBookingsPage from "./pages/AdminBookingsPage.jsx";
@@ -120,14 +119,6 @@ export function App() {
               element={
                 <AdminGuard currentUser={currentUser}>
                   <AdminBookTheaterPage />
-                </AdminGuard>
-              }
-            />
-            <Route
-              path="/admin/activity"
-              element={
-                <AdminGuard currentUser={currentUser}>
-                  <AdminActivityPage />
                 </AdminGuard>
               }
             />

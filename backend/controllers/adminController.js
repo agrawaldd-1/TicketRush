@@ -789,10 +789,13 @@ export const createBookTheater = async (req, res) => {
       city = "",
       address = "",
       screenFormats = ["2D"],
+      movieTimeSlots = [],
+      reserved3DScreens = [],
       amenities = [],
       theaterRentalCost = 0,
       contactPhone = "",
       contactEmail = "",
+      ownerEmail = "",
       notes = "",
     } = req.body;
 
@@ -825,10 +828,17 @@ export const createBookTheater = async (req, res) => {
         Array.isArray(screenFormats) && screenFormats.length > 0
           ? screenFormats
           : ["2D"],
+      movieTimeSlots: Array.isArray(movieTimeSlots)
+        ? movieTimeSlots.map((s) => String(s).trim()).filter(Boolean)
+        : [],
+      reserved3DScreens: Array.isArray(reserved3DScreens)
+        ? reserved3DScreens.map((s) => String(s).trim()).filter(Boolean)
+        : [],
       amenities: Array.isArray(amenities) ? amenities : [],
       theaterRentalCost: Number(theaterRentalCost || 0),
       contactPhone: String(contactPhone || "").trim(),
       contactEmail: String(contactEmail || "").trim().toLowerCase(),
+      ownerEmail: String(ownerEmail || contactEmail || "").trim().toLowerCase(),
       notes: String(notes || "").trim(),
     });
 
@@ -921,9 +931,12 @@ export const updateBookTheater = async (req, res) => {
       "city",
       "address",
       "screenFormats",
+      "movieTimeSlots",
+      "reserved3DScreens",
       "bookingStatus",
       "theaterRentalCost",
       "contactPhone",
+      "ownerEmail",
       "notes",
     ];
     for (const field of updatableFields) {

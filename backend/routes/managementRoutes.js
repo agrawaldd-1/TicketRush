@@ -12,7 +12,7 @@ import {
   deleteMovie,
 } from "../controllers/managementController.js";
 import { protect, authorize } from "../middleware/authMiddleware.js";
-import { uploadMovieMedia } from "../middleware/uploadMiddleware.js";
+import { uploadMovieMedia, uploadEventPoster } from "../middleware/uploadMiddleware.js";
 
 const router = Router();
 
@@ -24,7 +24,7 @@ router.post("/book-movies", createBookMovie);
 router.get("/book-movies", getBookMovies);
 router.delete("/book-movies/:id", deleteBookMovie);
 
-router.post("/events", createManagementEvent);
+router.post("/events", uploadEventPoster, createManagementEvent);
 router.get("/events", getManagementEvents);
 router.delete("/events/:id", deleteManagementEvent);
 

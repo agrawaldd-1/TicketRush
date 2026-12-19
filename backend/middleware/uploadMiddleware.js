@@ -12,3 +12,8 @@ export const uploadMovieMedia = multer({
   { name: "trailer", maxCount: 1 },
   { name: "castImages", maxCount: 20 },
 ]);
+
+export const uploadEventPoster = multer({
+  storage,
+  limits: { fileSize: 15 * 1024 * 1024 },
+}).single("poster");

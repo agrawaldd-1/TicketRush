@@ -4,7 +4,6 @@ import {
   Home,
   IndianRupee,
   Clapperboard,
-  BarChart3,
   Users,
   Film,
   Ticket,
@@ -55,10 +54,6 @@ export default function Navbar({ currentUser, onLogout }) {
               <NavLink to="/admin/book-theaters" className={navLinkClass}>
                 <Clapperboard size={14} />
                 Book Theater
-              </NavLink>
-              <NavLink to="/admin/activity" className={navLinkClass}>
-                <BarChart3 size={14} />
-                Activity
               </NavLink>
               <NavLink to="/admin/users" className={navLinkClass}>
                 <Users size={14} />

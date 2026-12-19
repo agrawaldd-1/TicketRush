@@ -96,6 +96,14 @@ const BookTheaterSchema = new mongoose.Schema(
         enum: ["2D", "3D", "IMAX", "4DX", "DOLBY_ATMOS"],
         default: ["2D"],
       },
+      movieTimeSlots: {
+        type: [String],
+        default: [],
+      },
+      reserved3DScreens: {
+        type: [String],
+        default: [],
+      },
       amenities: {
         type: [String],
         default: [],
@@ -135,6 +143,12 @@ const BookTheaterSchema = new mongoose.Schema(
         default: "",
       },
       contactEmail: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        default: "",
+      },
+      ownerEmail: {
         type: String,
         trim: true,
         lowercase: true,

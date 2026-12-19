@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import cloudinary from "../config/cloudinary.js";
+import { sendEmail } from "../utils/mailer.js";
 import { BookMovie } from "../models/BookMovie.js";
 import { BookTheater } from "../models/BookTheater.js";
 import { ManagementEvent } from "../models/ManagementEvent.js";
@@ -32,7 +33,7 @@ export const getRegisteredTheatersForManagement = async (req, res) => {
     const [theaters, allCities] = await Promise.all([
       BookTheater.find(filter)
         .select(
-          "theaterName city noOfScreens averageMoviePrice noOfTimeSlots screenFormats"
+          "theaterName city noOfScreens averageMoviePrice noOfTimeSlots movieTimeSlots reserved3DScreens screenFormats ownerEmail"
         )
         .sort({ city: 1, theaterName: 1 }),
       BookTheater.distinct("city", { isActive: true }),
@@ -91,7 +92,9 @@ export const createBookMovie = async (req, res) => {
 
     const existingTheaters = await BookTheater.find({
       _id: { $in: theaterIds },
-    }).select("theaterName city averageMoviePrice");
+    }).select(
+      "theaterName city averageMoviePrice reserved3DScreens ownerEmail contactEmail"
+    );
 
     if (existingTheaters.length !== theaterIds.length) {
       return res.status(404).json({
@@ -103,6 +106,59 @@ export const createBookMovie = async (req, res) => {
     const theaterMap = new Map(
       existingTheaters.map((doc) => [doc._id.toString(), doc])
     );
+
+    // Validate 3D reserved screens & same-day screen/timeslot availability
+    const targetDate = new Date(bookDate);
+    const dayStart = new Date(targetDate);
+    dayStart.setHours(0, 0, 0, 0);
+    const dayEnd = new Date(targetDate);
+    dayEnd.setHours(23, 59, 59, 999);
+
+    const sameDayBookings = await BookMovie.find({
+      "theaters.theaterId": { $in: theaterIds },
+      bookDate: { $gte: dayStart, $lte: dayEnd },
+    }).select("movieTitle theaters.theaterId screenTimetable");
+
+    for (const doc of existingTheaters) {
+      const reserved3D = (doc.reserved3DScreens || []).map((s) =>
+        s.toLowerCase()
+      );
+      for (const slot of screenTimetable) {
+        const slotScreen = String(slot.screenNumber || "").trim();
+        const slotTime = String(slot.timeSlot || "").trim();
+
+        if (
+          slot.format === "3D" &&
+          reserved3D.length > 0 &&
+          !reserved3D.includes(slotScreen.toLowerCase())
+        ) {
+          return res.status(400).json({
+            success: false,
+            message: `${doc.theaterName} preserves [${doc.reserved3DScreens.join(
+              ", "
+            )}] for 3D movies. Please assign 3D to a reserved 3D screen.`,
+          });
+        }
+
+        const conflict = sameDayBookings.find(
+          (bm) =>
+            bm.theaters.some(
+              (t) => t.theaterId.toString() === doc._id.toString()
+            ) &&
+            bm.screenTimetable.some(
+              (s) =>
+                s.screenNumber.toLowerCase() === slotScreen.toLowerCase() &&
+                s.timeSlot.toLowerCase() === slotTime.toLowerCase()
+            )
+        );
+        if (conflict) {
+          return res.status(409).json({
+            success: false,
+            message: `${slotScreen} at ${slotTime} in ${doc.theaterName} is already booked on ${targetDate.toLocaleDateString()} for "${conflict.movieTitle}". Choose another screen or time slot.`,
+          });
+        }
+      }
+    }
 
     const normalizedTheaters = theaters.map((item) => {
       const tid = String(item.theaterId || item._id || item);
@@ -134,10 +190,33 @@ export const createBookMovie = async (req, res) => {
       screenTimetable,
     });
 
+    // Notify each selected theater's owner via email
+    const emailResults = await Promise.all(
+      existingTheaters.map((doc) => {
+        const to = doc.ownerEmail || doc.contactEmail;
+        const matched = normalizedTheaters.find(
+          (nt) => nt.theaterId.toString() === doc._id.toString()
+        );
+        const finalP = Math.round(
+          Number(matched?.basePrice || 0) * Number(priceMultiplier || 1.0)
+        );
+        return sendEmail({
+          to,
+          subject: `Movie Release Scheduled: ${bookMovie.movieTitle} at ${doc.theaterName}`,
+          text: `Hello,\n\n"${bookMovie.movieTitle}" (${bookMovie.movieCategory}) has been scheduled at ${doc.theaterName} on ${new Date(
+            bookMovie.bookDate
+          ).toLocaleDateString()}.\nTicket Price: ₹${finalP}\nTimetable: ${screenTimetable
+            .map((s) => `${s.screenNumber} (${s.format}) - ${s.timeSlot}`)
+            .join(", ")}\n\nRegards,\nTicketRush Management`,
+        });
+      })
+    );
+
     return res.status(201).json({
       success: true,
-      message: "Movie timetable booked successfully",
+      message: "Movie timetable booked & theater owners notified",
       bookMovie,
+      emailResults,
     });
   } catch (error) {
     if (error.name === "ValidationError") {
@@ -199,34 +278,69 @@ export const deleteBookMovie = async (req, res) => {
  */
 export const createManagementEvent = async (req, res) => {
   try {
-    const { eventTitle, eventType = "CONCERT", eventPrice, totalTickets, eventDate } =
-      req.body;
+    const {
+      eventTitle,
+      eventType = "CONCERT",
+      organizerEmail,
+      city,
+      venue,
+      eventPrice,
+      totalTickets,
+      eventDate,
+      posterUrl: rawPosterUrl = "",
+    } = req.body;
 
     if (
       !eventTitle ||
+      !organizerEmail ||
+      !city ||
+      !venue ||
       eventPrice === undefined ||
       totalTickets === undefined ||
       !eventDate
     ) {
       return res.status(400).json({
         success: false,
-        message: "eventTitle, eventPrice, totalTickets, and eventDate are required",
+        message:
+          "eventTitle, organizerEmail, city, venue, eventPrice, totalTickets, and eventDate are required",
       });
+    }
+
+    let posterUrl = String(rawPosterUrl || "").trim();
+    if (req.file) {
+      posterUrl = await uploadBufferToCloudinary(
+        req.file.buffer,
+        "ticketrush/events",
+        "image"
+      );
     }
 
     const event = await ManagementEvent.create({
       managementId: req.user.id,
       eventTitle: String(eventTitle).trim(),
       eventType,
+      organizerEmail: String(organizerEmail).trim().toLowerCase(),
+      city: String(city).trim().toLowerCase(),
+      venue: String(venue).trim(),
+      posterUrl,
       eventPrice: Number(eventPrice),
       totalTickets: Number(totalTickets),
       eventDate: new Date(eventDate),
     });
 
+    const emailResult = await sendEmail({
+      to: event.organizerEmail,
+      subject: `Event Booked: ${event.eventTitle} (${event.eventType})`,
+      text: `Hello,\n\nYour event "${event.eventTitle}" (${event.eventType}) has been booked on TicketRush.\nVenue: ${event.venue}, ${event.city}\nDate: ${new Date(
+        event.eventDate
+      ).toLocaleDateString()}\nTicket Price: ₹${event.eventPrice}\nTotal Tickets: ${event.totalTickets}\n\nRegards,\nTicketRush Management`,
+    });
+
     return res.status(201).json({
       success: true,
-      message: "Event booked successfully",
+      message: "Event booked & email sent to organizer",
       event,
+      emailResult,
     });
   } catch (error) {
     if (error.name === "ValidationError") {

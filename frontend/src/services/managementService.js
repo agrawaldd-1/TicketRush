@@ -31,8 +31,15 @@ export const deleteBookMovie = async (id) => {
   return response.data;
 };
 
-export const createManagementEvent = async (data) => {
-  const response = await api.post("/management/events", data, authConfig());
+export const createManagementEvent = async (formData) => {
+  const token = localStorage.getItem("token");
+  const isFormData = formData instanceof FormData;
+  const response = await api.post("/management/events", formData, {
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(isFormData ? { "Content-Type": "multipart/form-data" } : {}),
+    },
+  });
   return response.data;
 };
 

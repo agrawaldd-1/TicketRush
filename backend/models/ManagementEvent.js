@@ -19,6 +19,28 @@ const ManagementEventSchema = new mongoose.Schema(
       required: true,
       default: "CONCERT",
     },
+    organizerEmail: {
+      type: String,
+      required: [true, "Organizer email is required"],
+      trim: true,
+      lowercase: true,
+    },
+    city: {
+      type: String,
+      required: [true, "City is required"],
+      trim: true,
+      lowercase: true,
+    },
+    venue: {
+      type: String,
+      required: [true, "Venue is required"],
+      trim: true,
+    },
+    posterUrl: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     eventPrice: {
       type: Number,
       required: [true, "Event price is required"],

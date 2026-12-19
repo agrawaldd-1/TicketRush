@@ -1,7 +1,6 @@
 import { Router } from "express";
 import {
   getRevenueStats,
-  getCityAndTheaterAnalytics,
   getAllUsers,
   updateUserVerification,
   updateUserRole,
@@ -21,7 +20,6 @@ const router = Router();
 router.use(protect, authorize("ADMIN"));
 
 router.get("/stats/revenue", getRevenueStats);
-router.get("/analytics/activity", getCityAndTheaterAnalytics);
 
 router.get("/users", getAllUsers);
 router.patch("/users/:id/verify", updateUserVerification);

@@ -35,14 +35,6 @@ export const toggleVenueListing = async (venueId, data) => {
   return response.data;
 };
 
-export const getCityAndTheaterAnalytics = async (params = {}) => {
-  const response = await api.get(
-    "/admin/analytics/activity",
-    authConfig(params)
-  );
-  return response.data;
-};
-
 export const getAllUsers = async (params = {}) => {
   const response = await api.get("/admin/users", authConfig(params));
   return response.data;

@@ -372,6 +372,18 @@ export default function ManagementBookMoviePage() {
                           {t.city || "N/A"} · {t.noOfScreens} scr
                         </span>
                       </div>
+                      {(t.reserved3DScreens?.length > 0 ||
+                        t.movieTimeSlots?.length > 0) && (
+                        <p className="mt-1 text-[10px] text-[#7A5A44]">
+                          {t.reserved3DScreens?.length > 0 &&
+                            `3D Reserved: ${t.reserved3DScreens.join(", ")}`}
+                          {t.reserved3DScreens?.length > 0 &&
+                            t.movieTimeSlots?.length > 0 &&
+                            " · "}
+                          {t.movieTimeSlots?.length > 0 &&
+                            `Slots: ${t.movieTimeSlots.join(", ")}`}
+                        </p>
+                      )}
 
                       {checked && (
                         <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#C0A891]/40 pt-2">

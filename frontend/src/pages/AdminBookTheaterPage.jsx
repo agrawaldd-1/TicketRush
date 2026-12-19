@@ -39,6 +39,9 @@ const INITIAL_FORM = {
   noOfSeats: "180",
   theaterRentalCost: "15000",
   screenFormats: ["2D", "3D"],
+  movieTimeSlots: "10:00 AM, 01:30 PM, 05:00 PM, 09:00 PM",
+  reserved3DScreens: "Screen 2",
+  ownerEmail: "",
   contactPhone: "",
   notes: "",
 };
@@ -106,6 +109,14 @@ export default function AdminBookTheaterPage() {
         ),
         noOfSeats: Number(form.noOfSeats),
         theaterRentalCost: Number(form.theaterRentalCost || 0),
+        movieTimeSlots: form.movieTimeSlots
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        reserved3DScreens: form.reserved3DScreens
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
       });
       setFormMessage({
         type: "success",
@@ -281,6 +292,50 @@ export default function AdminBookTheaterPage() {
                 {fmt}
               </button>
             ))}
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#3B271D]">
+              Theater Owner Email *
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="owner@theater.com"
+              value={form.ownerEmail}
+              onChange={(e) => setForm({ ...form, ownerEmail: e.target.value })}
+              className="w-full rounded-xl border border-[#C0A891] bg-white px-3.5 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#3B271D]">
+              Movie Time Slots (comma separated)
+            </label>
+            <input
+              type="text"
+              placeholder="10:00 AM, 01:30 PM, 05:00 PM, 09:00 PM"
+              value={form.movieTimeSlots}
+              onChange={(e) =>
+                setForm({ ...form, movieTimeSlots: e.target.value })
+              }
+              className="w-full rounded-xl border border-[#C0A891] bg-white px-3.5 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#3B271D]">
+              Reserved 3D Screens (always preserved for 3D)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Screen 2, Screen 4"
+              value={form.reserved3DScreens}
+              onChange={(e) =>
+                setForm({ ...form, reserved3DScreens: e.target.value })
+              }
+              className="w-full rounded-xl border border-[#C0A891] bg-white px-3.5 py-2 text-sm"
+            />
           </div>
 
           <button

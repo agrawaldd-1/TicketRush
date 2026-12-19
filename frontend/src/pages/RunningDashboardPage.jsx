@@ -124,60 +124,35 @@ export default function RunningDashboardPage() {
             No currently running movies yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {data.movies.map((m) => (
-              <div
-                key={m._id}
-                className="rounded-2xl border border-[#C0A891]/70 bg-white p-4 shadow-sm space-y-3"
-              >
-                <div className="flex items-start gap-3">
-                  {m.posterUrl && (
+              <div key={m._id} className="group flex flex-col">
+                <div className="relative overflow-hidden rounded-xl border border-[#C0A891]/60 bg-[#3B271D] shadow-sm">
+                  <span className="absolute right-2 top-2 z-10 rounded bg-[#AF734A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#FFFAF1]">
+                    Running
+                  </span>
+                  {m.posterUrl ? (
                     <img
                       src={m.posterUrl}
                       alt={m.title}
-                      className="h-16 w-12 rounded-lg object-cover border border-[#C0A891]"
+                      className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-105"
                     />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="truncate font-serif text-base font-bold text-[#3B271D]">
-                        {m.title}
-                      </h3>
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                        RUNNING
-                      </span>
+                  ) : (
+                    <div className="flex aspect-[2/3] w-full items-center justify-center bg-[#EFE0BB] text-[#7A5A44]">
+                      <Film className="h-10 w-10" />
                     </div>
-                    <p className="mt-0.5 text-xs text-[#7A5A44]">
-                      {(m.language || []).join(", ")} ·{" "}
-                      {(m.genre || []).join(", ")} · {m.durationMinutes}m
-                    </p>
+                  )}
+                  <div className="flex items-center justify-between bg-black/95 px-3 py-1.5 text-[11px] font-semibold text-white">
+                    <span>{(m.language || ["Hindi"]).join(", ")}</span>
+                    <span>{m.durationMinutes}m</span>
                   </div>
                 </div>
-                {m.trailerUrl && (
-                  <video
-                    src={m.trailerUrl}
-                    controls
-                    preload="metadata"
-                    className="h-40 w-full rounded-xl bg-black object-cover"
-                  />
-                )}
-                {m.cast?.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {m.cast.slice(0, 4).map((c, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#FFFAF1] border border-[#C0A891]/50 px-2 py-0.5 text-[10px] font-semibold text-[#3B271D]"
-                      >
-                        <img
-                          src={c.imageUrl}
-                          alt={c.actorName}
-                          className="h-4 w-4 rounded-full object-cover"
-                        />
-                        {c.actorName}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                <h3 className="mt-2.5 truncate text-sm font-bold text-[#3B271D]">
+                  {m.title}
+                </h3>
+                <p className="mt-0.5 truncate text-xs text-[#7A5A44]">
+                  {(m.genre || []).join("/") || "Movie"}
+                </p>
               </div>
             ))}
           </div>

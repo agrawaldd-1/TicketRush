@@ -1,6 +1,10 @@
 import mongoose from "mongoose";
 import cloudinary from "../config/cloudinary.js";
 import { sendEmail } from "../utils/mailer.js";
+import {
+  buildMovieBookingEmail,
+  buildEventBookingEmail,
+} from "../utils/emailTemplates.js";
 import { BookMovie } from "../models/BookMovie.js";
 import { BookTheater } from "../models/BookTheater.js";
 import { ManagementEvent } from "../models/ManagementEvent.js";
@@ -262,29 +266,67 @@ export const createBookMovie = async (req, res) => {
       screenTimetable: autoTimetable,
     });
 
-    // Notify each valid selected theater's owner via email
-    const emailResults = await Promise.all(
-      validDocs.map((doc) => {
-        const to = doc.ownerEmail || doc.contactEmail;
-        const matched = normalizedTheaters.find(
-          (nt) => nt.theaterId.toString() === doc._id.toString()
-        );
-        const finalP = Math.round(
-          Number(matched?.basePrice || 0) * Number(priceMultiplier || 1.0)
-        );
-        const theaterSlots = autoTimetable
-          .filter((s) => s.screenNumber.startsWith(doc.theaterName))
-          .map((s) => `${s.screenNumber} (${s.format}) - ${s.timeSlot}`)
-          .join(", ");
-        return sendEmail({
-          to,
-          subject: `Movie Release Scheduled: ${bookMovie.movieTitle} (${format}) at ${doc.theaterName}`,
-          text: `Hello,\n\n"${bookMovie.movieTitle}" (${bookMovie.movieCategory}, ${format}) has been scheduled at ${doc.theaterName} on ${new Date(
-            bookMovie.bookDate
-          ).toLocaleDateString()}.\nTicket Price: ₹${finalP}\nTimetable: ${theaterSlots}\n\nRegards,\nTicketRush Management`,
-        });
-      })
-    );
+    // Build structured HTML email with poster + CC for multiple owner accounts
+    const ownerEmails = [
+      ...new Set(
+        validDocs
+          .map((doc) => String(doc.ownerEmail || doc.contactEmail || "").trim().toLowerCase())
+          .filter(Boolean)
+      ),
+    ];
+
+    const theaterRows = validDocs.map((doc) => {
+      const matched = normalizedTheaters.find(
+        (nt) => nt.theaterId.toString() === doc._id.toString()
+      );
+      const finalPrice = Math.round(
+        Number(matched?.basePrice || 0) * Number(priceMultiplier || 1.0)
+      );
+      const docSlots = autoTimetable.filter((s) =>
+        s.screenNumber.startsWith(doc.theaterName)
+      );
+      const assignedScreen =
+        docSlots[0]?.screenNumber.split("—").pop().trim() || "Screen 1";
+      const timeSlots = docSlots.map((s) => s.timeSlot);
+      return {
+        theaterName: doc.theaterName,
+        city: doc.city,
+        assignedScreen,
+        timeSlots,
+        finalPrice,
+      };
+    });
+
+    const html = buildMovieBookingEmail({
+      movieTitle: bookMovie.movieTitle,
+      posterUrl: selectedMovie.posterUrl,
+      movieCategory: bookMovie.movieCategory,
+      movieFormat: format,
+      bookDate: bookMovie.bookDate,
+      dayType: bookMovie.dayType,
+      specialDayLabel: bookMovie.specialDayLabel,
+      theaterRows,
+    });
+
+    const attachments = selectedMovie.posterUrl
+      ? [
+          {
+            filename: `${bookMovie.movieTitle.replace(/[^a-z0-9]/gi, "_")}_poster.jpg`,
+            path: selectedMovie.posterUrl,
+          },
+        ]
+      : [];
+
+    const emailResult = await sendEmail({
+      to: ownerEmails[0] || "",
+      cc: ownerEmails.slice(1),
+      subject: `Movie Release Scheduled: ${bookMovie.movieTitle} (${format})`,
+      html,
+      text: `"${bookMovie.movieTitle}" (${bookMovie.movieCategory}, ${format}) scheduled on ${new Date(
+        bookMovie.bookDate
+      ).toLocaleDateString()} across ${validDocs.length} theater(s).`,
+      attachments,
+    });
 
     return res.status(201).json({
       success: true,
@@ -294,7 +336,7 @@ export const createBookMovie = async (req, res) => {
           : `Movie booked in ${validDocs.length} theater(s) & owners notified`,
       bookMovie,
       skippedTheaters,
-      emailResults,
+      emailResult,
     });
   } catch (error) {
     if (error.name === "ValidationError") {
@@ -406,12 +448,30 @@ export const createManagementEvent = async (req, res) => {
       eventDate: new Date(eventDate),
     });
 
+    const orgEmails = String(event.organizerEmail || "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+
+    const eventHtml = buildEventBookingEmail({ event });
+    const eventAttachments = event.posterUrl
+      ? [
+          {
+            filename: `${event.eventTitle.replace(/[^a-z0-9]/gi, "_")}_poster.jpg`,
+            path: event.posterUrl,
+          },
+        ]
+      : [];
+
     const emailResult = await sendEmail({
-      to: event.organizerEmail,
+      to: orgEmails[0] || "",
+      cc: orgEmails.slice(1),
       subject: `Event Booked: ${event.eventTitle} (${event.eventType})`,
-      text: `Hello,\n\nYour event "${event.eventTitle}" (${event.eventType}) has been booked on TicketRush.\nVenue: ${event.venue}, ${event.city}\nDate: ${new Date(
+      html: eventHtml,
+      text: `Your event "${event.eventTitle}" (${event.eventType}) has been booked at ${event.venue}, ${event.city} on ${new Date(
         event.eventDate
-      ).toLocaleDateString()}\nTicket Price: ₹${event.eventPrice}\nTotal Tickets: ${event.totalTickets}\n\nRegards,\nTicketRush Management`,
+      ).toLocaleDateString()}. Price: ₹${event.eventPrice}, Tickets: ${event.totalTickets}.`,
+      attachments: eventAttachments,
     });
 
     return res.status(201).json({

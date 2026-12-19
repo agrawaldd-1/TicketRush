@@ -18,26 +18,53 @@ const createTransporter = () => {
   });
 };
 
-export const sendEmail = async ({ to, subject, html, text }) => {
-  if (!to || !String(to).trim()) {
+export const sendEmail = async ({
+  to,
+  cc = [],
+  subject,
+  html,
+  text,
+  attachments = [],
+}) => {
+  const toList = (Array.isArray(to) ? to : [to])
+    .flatMap((e) => String(e || "").split(","))
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+  const ccList = (Array.isArray(cc) ? cc : [cc])
+    .flatMap((e) => String(e || "").split(","))
+    .map((e) => e.trim().toLowerCase())
+    .filter((e) => e && !toList.includes(e));
+
+  const uniqueTo = [...new Set(toList)];
+  const uniqueCc = [...new Set(ccList)];
+
+  if (uniqueTo.length === 0) {
     return { sent: false, reason: "No recipient email provided" };
   }
 
   const transporter = createTransporter();
   if (!transporter) {
-    console.warn("SMTP credentials missing in .env; skipping email to:", to);
+    console.warn("SMTP credentials missing in .env; skipping email to:", uniqueTo);
     return { sent: false, reason: "SMTP not configured" };
   }
 
   try {
     const info = await transporter.sendMail({
       from: process.env.EMAIL_FROM || process.env.SMTP_USER,
-      to: String(to).trim(),
+      to: uniqueTo.join(", "),
+      ...(uniqueCc.length > 0 ? { cc: uniqueCc.join(", ") } : {}),
       subject,
       text: text || "",
       html: html || text || "",
+      ...(attachments.length > 0 ? { attachments } : {}),
     });
-    return { sent: true, messageId: info.messageId };
+    return {
+      sent: true,
+      messageId: info.messageId,
+      to: uniqueTo,
+      cc: uniqueCc,
+    };
   } catch (error) {
     console.error("sendEmail error:", error.message);
     return { sent: false, reason: error.message };

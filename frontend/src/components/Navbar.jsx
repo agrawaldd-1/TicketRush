@@ -2,6 +2,7 @@ import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   Home,
+  LayoutDashboard,
   IndianRupee,
   Clapperboard,
   Users,
@@ -31,7 +32,10 @@ export default function Navbar({ currentUser, onLogout }) {
   return (
     <header className="sticky top-0 z-40 border-b border-tr-tan/45 bg-tr-white/95 backdrop-blur-md">
       <div className="mx-auto flex min-h-[70px] max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <Link to="/" className="no-underline">
+        <Link
+          to={isAdmin || isManagement ? "/dashboard" : "/"}
+          className="no-underline"
+        >
           <TicketRushLogo size={34} showWordmark />
         </Link>
 
@@ -40,10 +44,19 @@ export default function Navbar({ currentUser, onLogout }) {
           className="flex flex-wrap items-center gap-1 rounded-xl border border-tr-tan bg-tr-moonrise p-1"
           aria-label="Primary Navigation"
         >
-          <NavLink to="/" end className={navLinkClass}>
-            <Home size={14} />
-            Home
-          </NavLink>
+          {!isAdmin && !isManagement && (
+            <NavLink to="/" end className={navLinkClass}>
+              <Home size={14} />
+              Home
+            </NavLink>
+          )}
+
+          {(isAdmin || isManagement) && (
+            <NavLink to="/dashboard" className={navLinkClass}>
+              <LayoutDashboard size={14} />
+              Dashboard
+            </NavLink>
+          )}
 
           {isAdmin && (
             <>

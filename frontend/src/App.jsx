@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import api from "./services/api.js";
 import { getProfile } from "./services/authService.js";
 import Navbar from "./components/Navbar.jsx";
 import AdminGuard from "./components/AdminGuard.jsx";
 import ManagementGuard from "./components/ManagementGuard.jsx";
+import DashboardGuard from "./components/DashboardGuard.jsx";
+import RunningDashboardPage from "./pages/RunningDashboardPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -82,10 +84,23 @@ export function App() {
             <Route
               path="/"
               element={
-                <HomePage
-                  currentUser={currentUser}
-                  backendOnline={backendOnline}
-                />
+                currentUser?.role === "ADMIN" ||
+                currentUser?.role === "MANAGEMENT" ? (
+                  <Navigate to="/dashboard" replace />
+                ) : (
+                  <HomePage
+                    currentUser={currentUser}
+                    backendOnline={backendOnline}
+                  />
+                )
+              }
+            />
+            <Route
+              path="/dashboard"
+              element={
+                <DashboardGuard currentUser={currentUser}>
+                  <RunningDashboardPage />
+                </DashboardGuard>
               }
             />
             <Route

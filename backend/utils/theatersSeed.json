@@ -1,0 +1,3183 @@
+[
+  {
+    "theaterName": "1 Cinema Powered by Mukta A2 - Bharatmata",
+    "noOfScreens": 3,
+    "averageMoviePrice": 252.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "mumbai",
+    "address": "Bharatmata, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Ajanta Cinema Cinex - Borivali (W) Newly Renovated",
+    "noOfScreens": 1,
+    "averageMoviePrice": 240.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Borivali (W) Newly Renovated, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Bahar Cinema - Vile Parle (E)",
+    "noOfScreens": 1,
+    "averageMoviePrice": 234.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Vile Parle (E), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Bharat Cineplex - Kurla (W)",
+    "noOfScreens": 4,
+    "averageMoviePrice": 229.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Kurla (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Chitra Cinema - Dadar",
+    "noOfScreens": 1,
+    "averageMoviePrice": 252.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "mumbai",
+    "address": "Dadar, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinepolis Fun Republic Mall - Andheri (W)",
+    "noOfScreens": 7,
+    "averageMoviePrice": 217.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Andheri (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinepolis: Magnet Mall, Bhandup (W)",
+    "noOfScreens": 5,
+    "averageMoviePrice": 240.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Neptune Magnet Mall, LBS Road, Bhandup(W), Mumbai, Maharashtra 400078, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Citylight Cinema - Mahim",
+    "noOfScreens": 1,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Mahim, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Devgn Cinex - Mulund",
+    "noOfScreens": 1,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Mulund, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "EROS INOX IMAX Cinema: Churchgate",
+    "noOfScreens": 6,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Cambata Building, 42, Maharshi Karve Road, Churchgate, Mumbai, Maharashtra 400020, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D", "3D", "IMAX"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Fun Cinema K Star Mall - Chembur (E)",
+    "noOfScreens": 1,
+    "averageMoviePrice": 229.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Chembur (E), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Gold Cinema - Dadar (E)",
+    "noOfScreens": 4,
+    "averageMoviePrice": 249.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Dadar (E), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Gold Cinema - Santacruz (W)",
+    "noOfScreens": 3,
+    "averageMoviePrice": 234.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Santacruz (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Gold Cinema Malad - Savera Heights",
+    "noOfScreens": 6,
+    "averageMoviePrice": 237.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Savera Heights, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Gold Cinema Sona - Borivali (E)",
+    "noOfScreens": 4,
+    "averageMoviePrice": 249.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Borivali (E), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "HDFC Millennia PVR ICON: Oberoi Mall, Goregaon (E)",
+    "noOfScreens": 7,
+    "averageMoviePrice": 229.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "3rd Floor, Oberoi Mall, Off Western Express Highway, Goregaon(E), Near Indian Oil Petrol Pump, Mumbai, Maharashtra 400063, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX Laserplex: CR2, Nariman Point",
+    "noOfScreens": 4,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "CR 2 Mall, 2nd Floor, Barrister Rajni Patel Marg, Nariman Point, Opposite Bajaj Bhavan, Mumbai, Maharashtra 400021, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX Megaplex: Sky City Mall, Borivali",
+    "noOfScreens": 10,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Oberoi Sky City Mall, Datta Pada Road, Borivali East, Devi Pada Metro Station, Mumbai, Maharashtra 400066, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Insignia at Atria Mall, Worli",
+    "noOfScreens": 4,
+    "averageMoviePrice": 214.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "4th Floor, Atria Mall, Dr. Annie Beasant Road, Next to Royal Garden, Opposite Poonam Chambers, Worli, Mumbai, Maharashtra 400018, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Megaplex, Inorbit Mall, Malad",
+    "noOfScreens": 8,
+    "averageMoviePrice": 232.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "mumbai",
+    "address": "Inorbit Mall, Goregaon Malad Link Road, Near Shoppers Stop, Malad West, Mumbai, Maharashtra 400064, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Nakshatra Mall, Dadar (W)",
+    "noOfScreens": 6,
+    "averageMoviePrice": 237.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "2nd Floor, Nakshatra Cine Shoppe, Ranade Road, Dadar West, Near Railway Station, Mumbai, Maharashtra 400028, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: R-City, Ghatkopar",
+    "noOfScreens": 5,
+    "averageMoviePrice": 217.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "3rd Floor, R City Mall, Lal Bahadur Shastri Marg, Ghatkopar West, Mumbai, Maharashtra 400086, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Raghuleela Mall, Kandivali (W)",
+    "noOfScreens": 3,
+    "averageMoviePrice": 252.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "mumbai",
+    "address": "Off S.V. Road, Kandivali West, Behind Poisar Bus Depot, Mumbai, Maharashtra 400067, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Thakur Mall, Dahisar",
+    "noOfScreens": 3,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "3rd Floor, Thakur Mall, Opposite Sunshine Hotel, Near Dahisar Toll Naka, Dahisar East, Mumbai, Maharashtra 400068, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Kasturba Cinema - Malad",
+    "noOfScreens": 1,
+    "averageMoviePrice": 237.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Malad, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maison INOX: Jio World Plaza, BKC",
+    "noOfScreens": 6,
+    "averageMoviePrice": 237.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "3rd Floor, Jio World Plaza, G Block BKC, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra 400055, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maison PVR: Jio World Drive, Mumbai",
+    "noOfScreens": 6,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "PVR LTD, Jio World Drive, BKC, Mumbai, Maharashtra 400051, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maison PVR: Jio World Drive-IN, Mumbai",
+    "noOfScreens": 1,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "PVR LTD, Jio World Drive, BKC, Mumbai, Maharashtra 400051, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maratha Mandir - Mumbai Central (Metro At DoorStep)",
+    "noOfScreens": 1,
+    "averageMoviePrice": 220.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Mumbai Central (Metro At DoorStep), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maxus Cinemas - Borivali (W)",
+    "noOfScreens": 4,
+    "averageMoviePrice": 214.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Borivali (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maxus Cinemas - Kandivali (E)",
+    "noOfScreens": 7,
+    "averageMoviePrice": 229.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Kandivali (E), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Maxus Cinemas - Saki Naka",
+    "noOfScreens": 3,
+    "averageMoviePrice": 220.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Saki Naka, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Metro INOX Cinemas: Marine Lines",
+    "noOfScreens": 7,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "M.G.Road, Dhobitalao Junction, Mumbai, Maharashtra 400020, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Miraj Cinemas Anupam Mall Goregaon (E) - Goregaon East",
+    "noOfScreens": 4,
+    "averageMoviePrice": 214.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Goregaon East, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Miraj Cinemas R Mall - Mulund",
+    "noOfScreens": 3,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Mulund, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Miraj Cinemas: IMAX, Wadala",
+    "noOfScreens": 5,
+    "averageMoviePrice": 234.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Ajmera I-Land Road, Bhakti Park, Wadala East, Mumbai, Maharashtra 400037, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D", "3D", "IMAX"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "contactPhone": "+91 86557 59050",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieMax Andheri (E) - Andheri East",
+    "noOfScreens": 7,
+    "averageMoviePrice": 237.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Andheri East, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieMax Huma Kanjurmarg",
+    "noOfScreens": 3,
+    "averageMoviePrice": 229.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieMax Sion",
+    "noOfScreens": 7,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieTime Chembur - Cembur",
+    "noOfScreens": 7,
+    "averageMoviePrice": 249.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Cembur, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieTime Dahisar (E) - Dahisar East",
+    "noOfScreens": 7,
+    "averageMoviePrice": 234.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Dahisar East, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieTime Malad (W) - Malad West",
+    "noOfScreens": 7,
+    "averageMoviePrice": 217.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Malad West, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieTime Star City - Matunga (W)",
+    "noOfScreens": 4,
+    "averageMoviePrice": 237.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Matunga (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieTime Suburbia - Bandra (W)",
+    "noOfScreens": 5,
+    "averageMoviePrice": 249.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Bandra (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MOVIETIME: HUB, Goregaon (E)",
+    "noOfScreens": 3,
+    "averageMoviePrice": 214.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "3rd Floor, HUB, Western Express Highway, Goregaon (E), Mumbai, Maharashtra 400063, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Mukta A2 Cinemas Jai Hind - Lalbaugh",
+    "noOfScreens": 4,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Lalbaugh, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Mukta A2 Cinemas New Excelsior - Fort",
+    "noOfScreens": 4,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Fort, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Mukta A2 Cinemas Orion Santacruz - Sen Nagar",
+    "noOfScreens": 6,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Sen Nagar, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Nishat Cinema - Grant Road",
+    "noOfScreens": 1,
+    "averageMoviePrice": 249.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Grant Road, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Plaza Cinema Dadar (W)",
+    "noOfScreens": 1,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Dadar, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR ICON: Infiniti Andheri (W)",
+    "noOfScreens": 5,
+    "averageMoviePrice": 232.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "mumbai",
+    "address": "Infinity Mall, New Link Road, Opposite Crystal Plaza, Next To Citi Mall, Andheri (W), Near Lotus Petrol Pump, Mumbai, Maharashtra 400053, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR ICON: Phoenix Palladium, Lower Parel Mumbai",
+    "noOfScreens": 6,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "High Street Phoenix, Extension of Entry Road to Phoenix, Senapati Bapat Marg, Lower Parel (W), Mumbai, Maharashtra 400013, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Citi Mall, Andheri (W)",
+    "noOfScreens": 6,
+    "averageMoviePrice": 234.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "Citi Mall, Survey No. 41, Phase D, Oshiwara, Andheri Link Road, Andheri(W), Near Bhaktivedanta Swami Mission School, Mumbai, Maharashtra 400053, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Dynamix, Juhu",
+    "noOfScreens": 3,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "5th Floor, Dynamix Mall, Near Chandan Cinema, J M Marg, Juhu, Mumbai, Maharashtra 400049, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Infiniti, Malad Mumbai",
+    "noOfScreens": 5,
+    "averageMoviePrice": 240.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Survey No 504, Link Road, Malad (W), Near D-Mart, Mumbai, Maharashtra 400065, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 200 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 270 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 340 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Le Reve-Globus Mall, Bandra West, Mumbai",
+    "noOfScreens": 7,
+    "averageMoviePrice": 220.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Corner of Hill Road and Water Field Road, Bandra West, Mumbai, Maharashtra 400050, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Lido, Juhu Mumbai",
+    "noOfScreens": 5,
+    "averageMoviePrice": 246.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Lido Cinema, Juhu Tara Road, Santacruz (W), Opposite SNDT Womens University, Mumbai, Maharashtra 400049, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Market City, Kurla (Premiere)",
+    "noOfScreens": 3,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "Phoenix Market City, LBS Marg, Ashok Nagar, Near Kamani Junction, Kurla (W), Mumbai, Maharashtra 400072, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "contactPhone": "+91 88009 00009",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Milap, Kandivali (W)",
+    "noOfScreens": 5,
+    "averageMoviePrice": 214.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "mumbai",
+    "address": "PVR Cinemas, 2nd flr, Old Milap Cinemas, S V Road, Kandivali (W), Near Reliance Digital Xpress, Mumbai, Maharashtra 400067, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Odeon Mall, Ghatkopar",
+    "noOfScreens": 5,
+    "averageMoviePrice": 217.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "mumbai",
+    "address": "Plot No 194, Vallabh Baug Lane, Garodia Nagar, Near 90 Feet Road, Ghatkopar (East), Mumbai, Maharashtra 400077, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR:C&B Square Chakala Andheri E(Formerly Sangam)",
+    "noOfScreens": 3,
+    "averageMoviePrice": 226.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "mumbai",
+    "address": "No.127, Andheri - Kurla Road, Dr. Charatsingh Colony, S B Singh Colony, Chakala, Opp Acme Plaza, Mumbai, Maharashtra 400059, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Rajhans Cinemas Helix 3 - Ghatkopar (W)",
+    "noOfScreens": 1,
+    "averageMoviePrice": 229.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Ghatkopar (W), Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 190 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 260 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 330 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Regal Cinema - Colaba",
+    "noOfScreens": 1,
+    "averageMoviePrice": 249.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "mumbai",
+    "address": "Colaba, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Sterling Cineplex - Fort",
+    "noOfScreens": 3,
+    "averageMoviePrice": 220.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "mumbai",
+    "address": "Fort, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Topiwala Mukta A2 Cinemas - Goregaon",
+    "noOfScreens": 3,
+    "averageMoviePrice": 252.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "mumbai",
+    "address": "Goregaon, Mumbai, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 210 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 280 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 350 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Abhiruchi City Pride: Sinhagad Road",
+    "noOfScreens": 3,
+    "averageMoviePrice": 219.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Near Flyover, Sinhagad Road, Vadgaon Budruk, Pune, Maharashtra 411041, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Alaka Talkies - Sadashiv Peth",
+    "noOfScreens": 1,
+    "averageMoviePrice": 184.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "pune",
+    "address": "Sadashiv Peth, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Ashok Theatre: Pimpri",
+    "noOfScreens": 1,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Shastri Nagar, Pimpri Colony, Pune, Maharashtra 411017, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Bollywood Multiplex - Kharadi",
+    "noOfScreens": 4,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Kharadi, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinemark 24 Proxima - Indryani Nagar, Bhosari-Pune",
+    "noOfScreens": 1,
+    "averageMoviePrice": 202.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "Indryani Nagar, Bhosari-Pune, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinepolis: Nexus WESTEND Mall Aundh, Pune",
+    "noOfScreens": 5,
+    "averageMoviePrice": 222.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "5, Gurukul Park Road, Ward No. 8, Wireless Colony, Aundh, Pune, Maharashtra 411007, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinepolis: Seasons Mall, Pune",
+    "noOfScreens": 5,
+    "averageMoviePrice": 222.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "3rd Floor, Seasons Mall, Magarpatta Police Station Road, Magarpatta City, Hadapsar, Pune, Maharashtra 411028, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "contactPhone": "+91 92204 06892",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinepolis: VIP Seasons Mall, Pune",
+    "noOfScreens": 6,
+    "averageMoviePrice": 196.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "pune",
+    "address": "Magarpatta Police Station Road, Hadapsar, Pune, Maharashtra 411028, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "CinePRO - Vasant Cinema",
+    "noOfScreens": 1,
+    "averageMoviePrice": 222.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "Vasant Cinema, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "City Pride - Mangala Cinema",
+    "noOfScreens": 3,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Mangala Cinema, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "City Pride - R Deccan",
+    "noOfScreens": 4,
+    "averageMoviePrice": 190.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "pune",
+    "address": "R Deccan, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "City Pride Royal Cinemas - Rahatani",
+    "noOfScreens": 6,
+    "averageMoviePrice": 222.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "Rahatani, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "City Pride, Nyati Plaza: Kharadi",
+    "noOfScreens": 6,
+    "averageMoviePrice": 219.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Nyati Plaza, Thite Nagar, Kharadi, Pune, Maharashtra 411014, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "City Pride: Kothrud",
+    "noOfScreens": 3,
+    "averageMoviePrice": 196.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "pune",
+    "address": "Survey No.20/1,2, Kothrud, Near Tara Residency, Pune, Maharashtra 411038, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "City Pride: Satara Road",
+    "noOfScreens": 6,
+    "averageMoviePrice": 184.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "pune",
+    "address": "Market Yard, Pune Satara Road, Pune, Maharashtra 411037, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "CONNPLEX Luxuriance Cinemas Tribeca Highstreet",
+    "noOfScreens": 4,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "E-SQUARE: University Road, Pune",
+    "noOfScreens": 4,
+    "averageMoviePrice": 190.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "pune",
+    "address": "East Square Flyover, Premnagar, Ashok Nagar, Pune, Maharashtra 411016, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "E-SQUARE: VJ Happiness Street, Hinjawadi",
+    "noOfScreens": 3,
+    "averageMoviePrice": 204.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "pune",
+    "address": "VJ Happiness Street, 2nd Floor, Hinjawadi Phase 2, Pune, Maharashtra 411057, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "E-SQUARE: Xion Mall, Hinjawadi",
+    "noOfScreens": 3,
+    "averageMoviePrice": 216.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "pune",
+    "address": "1st Floor, XION Mall, Hinjawadi Road, Wakad, Pune, Maharashtra 411057, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Fun Time Multiplex - Sinhagad Road",
+    "noOfScreens": 6,
+    "averageMoviePrice": 222.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "Sinhagad Road, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Funtime Deluxe - Pimpri",
+    "noOfScreens": 1,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Pimpri, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX Megaplex Phoenix Mall of the Millennium Wakad",
+    "noOfScreens": 12,
+    "averageMoviePrice": 216.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "pune",
+    "address": "3rd Floor, Phoenix Mall of the Millennium, Banglore Highway, Wakad, Behind Sayaji Hotel Pune, Pune, Maharashtra 411057, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Bund Garden Road",
+    "noOfScreens": 7,
+    "averageMoviePrice": 207.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "pune",
+    "address": "Plot No.D, Bund Garden Road, Agarkar Nagar, Near Central Park Hotel, Pune, Maharashtra 411001, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Elpro City Square, Chinchwad",
+    "noOfScreens": 6,
+    "averageMoviePrice": 204.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "pune",
+    "address": "2nd Floor, Elpro City Square Mall, Pimpri Chinchwad Link Road, Pune, Maharashtra 411033, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "contactPhone": "+91 91758 87077",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Jai Ganesh, Akurdi",
+    "noOfScreens": 3,
+    "averageMoviePrice": 207.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "pune",
+    "address": "Jai Ganesh Vision Mall, Akurdi Chowk, Ganga Nagar, Behind Greaves Cotton Company, Pune, Maharashtra 411035, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Royal Heritage Mall, NIBM Ext",
+    "noOfScreens": 5,
+    "averageMoviePrice": 202.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "Royale Heritage Mall, Mohammed Wadi, Next to Vibgyor International School, Pune, Maharashtra 411048, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Miraj Cinemas: Spine City Mall, Pune",
+    "noOfScreens": 4,
+    "averageMoviePrice": 207.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "pune",
+    "address": "Sector No. 9, Sant Nagar, Spine Road, Pune, Maharashtra 412105, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieMax Gold - Mariplex Mall, Kalyani Nagar",
+    "noOfScreens": 6,
+    "averageMoviePrice": 216.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "pune",
+    "address": "Mariplex Mall, Kalyani Nagar, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieMax: Amanora Town Centre, Pune",
+    "noOfScreens": 7,
+    "averageMoviePrice": 204.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "pune",
+    "address": "MovieMax, Amanora Town Centre, Amanora Park Town, Hadapsar, Pune, Maharashtra 411028, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Directors Cut, KOPA, Pune",
+    "noOfScreens": 4,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "KOPA Mall,37 H.No.3 Plus 4/2, Ghorpadi, Mundhwa Road, Pune, Maharashtra 411001, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Grand Highstreet Mall, Hinjawadi",
+    "noOfScreens": 7,
+    "averageMoviePrice": 187.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "pune",
+    "address": "Grand Highstreet Mall, 2nd Floor, Taluka Mulshi , Village Hinjewadi, Pune, Maharashtra 411057, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Icon, The Pavillion Pune",
+    "noOfScreens": 3,
+    "averageMoviePrice": 204.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "pune",
+    "address": "Pavillion Mall, 3rd Floor, Senapati Bapat Road No.30, Laxmi Society, Model Colony, Shivajinagar, Pune, Maharashtra 411016, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 170 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 240 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 310 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "contactPhone": "+91 88009 00009",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Kumar Pacific, Pune",
+    "noOfScreens": 6,
+    "averageMoviePrice": 202.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "PVR Kumar Pacific Mall, 4th Floor S-42/43, Plot No. 387, NR7 LOV Shankar Seth Road, Swar Gate, Pune, Maharashtra 411002, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "PVR: Phoenix Market City, Pune",
+    "noOfScreens": 4,
+    "averageMoviePrice": 219.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "2nd Floor, Phoenix Market City, Nagar Road, Viman Nagar, Near Baker Gauges, Pune, Maharashtra 411014, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "contactPhone": "+91 88009 00009",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Rahul 70 MM - Shivajinagar",
+    "noOfScreens": 1,
+    "averageMoviePrice": 219.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Shivajinagar, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Rajhans Cinemas 93 Avenue Mall - Fatima Nagar",
+    "noOfScreens": 1,
+    "averageMoviePrice": 187.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "pune",
+    "address": "Fatima Nagar, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Vaibhav Chitramandir - Hadapsar",
+    "noOfScreens": 1,
+    "averageMoviePrice": 190.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "pune",
+    "address": "Hadapsar, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Victory Theatre - Camp",
+    "noOfScreens": 1,
+    "averageMoviePrice": 196.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "pune",
+    "address": "Camp, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Vilux Talkies - Khadki Bazar",
+    "noOfScreens": 1,
+    "averageMoviePrice": 222.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "pune",
+    "address": "Khadki Bazar, Pune, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 180 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 250 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 320 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Vishal Cinemaas: Pimpri",
+    "noOfScreens": 1,
+    "averageMoviePrice": 199.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "pune",
+    "address": "Old Pune-Mumbai Highway, Pimpri-Chinchwad, Behind Bank of India, Pune, Pimpri, Maharashtra 411018, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 160 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 230 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 300 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "AM Cinema Iconic: Jayanti Nagar VII, Besa, Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 172.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "nagpur",
+    "address": "Besa Pipla Road, New Hanuman Nagar, Manish Nagar, Manewada, Nagpur, Maharashtra 440034, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 130 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 200 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 270 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "AM Cinema: Bansi Nagar, Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 154.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "nagpur",
+    "address": "Bansi Nagar, S R P Camp, Digdoh, Nagpur, Maharashtra 440016, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 120 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 190 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 260 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "AM Cinema: Jaiprakash Nagar, Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 157.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "nagpur",
+    "address": "26 T3, Jaiprakash Nagar Wardha Road, Sita Nagar Somalwara, Inside Jai Prakash Nagar Metro Station, Nagpur, Maharashtra 440025, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 120 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 190 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 260 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "AM Cinema: Koradi, Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 189.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "nagpur",
+    "address": "A M Cinema, Near Naivedhyam Cele, New Nanda, Koradi, Nagpur, Maharashtra 441111, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "AM Cinema: Manish Nagar, Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 186.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "nagpur",
+    "address": "2nd Floor, Jayanti Nagri 5 Mall, Besa Road, Above Haldirams, Nagpur, Maharashtra 440027, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Buty Cineplex-Sadar: Nagpur",
+    "noOfScreens": 6,
+    "averageMoviePrice": 180.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "nagpur",
+    "address": "Mount Road Ext, Liberty Chowk Sadar, Nagpur, Maharashtra 440001, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 140 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 210 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 280 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cine Chourangi: Khapri, Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 177.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "nagpur",
+    "address": "Shankarpur Road, New Khapri, Nagpur, Maharashtra 441108, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 140 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 210 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 280 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Cinepolis: VR Mall, Nagpur",
+    "noOfScreens": 4,
+    "averageMoviePrice": 169.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "nagpur",
+    "address": "City Survey No. 362/1, Ward No 90 (New), Mouza Jat - Tarodi, Near Medical Square, Rambagh Road, Nagpur, Maharashtra 440003, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 130 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 200 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 270 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "contactPhone": "+91 93115 85908",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Empress Multiplex",
+    "noOfScreens": 6,
+    "averageMoviePrice": 177.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "nagpur",
+    "address": "Empress City Mall, Nagpur, Maharashtra, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 140 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 210 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 280 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "INOX: Jaswant Tuli Mall, Kamptee Road",
+    "noOfScreens": 4,
+    "averageMoviePrice": 160.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "nagpur",
+    "address": "1st floor, Jaswant Tuli Mall, Indora Square, Kamptee Road, Near Indora Chowk, Nagpur, Maharashtra 440017, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 120 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 190 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 260 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "contactPhone": "+91 712 265 0023",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Janki Theatre (2K Laser,5.1 Dolby): Sitabuldi",
+    "noOfScreens": 1,
+    "averageMoviePrice": 160.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "nagpur",
+    "address": "Abhyankar Marg, Sitabuldi, Near Maharashtra Bank, Nagpur, Maharashtra 440012, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 120 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 190 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 260 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Jayshree Cineplex: Nagpur",
+    "noOfScreens": 4,
+    "averageMoviePrice": 174.22,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 180,
+    "city": "nagpur",
+    "address": "Subhash Road, Cotton Market, Ganeshpeth Colony, Nagpur, Maharashtra 440018, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 140 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 210 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 280 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Kamal Cineplex: Nagpur",
+    "noOfScreens": 5,
+    "averageMoviePrice": 177.11,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 166,
+    "city": "nagpur",
+    "address": "Kamal Chowk, Panchpaoli Road, Near Indora Chowk, Nagpur, Maharashtra 440017, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 140 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 210 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 280 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Liberty Cinema: Sadar",
+    "noOfScreens": 1,
+    "averageMoviePrice": 189.33,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 178,
+    "city": "nagpur",
+    "address": "Besides Hotel Tuli Residency Road, Bazar Road Sadar Bazar Liberty Chowk, Mangalwari Bazar, Nagpur, Maharashtra 440001, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 7, "seatsPerRow": 14, "seatCount": 98, "sectionPrice": 150 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 220 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 290 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "MovieMax: Eternity, Nagpur",
+    "noOfScreens": 5,
+    "averageMoviePrice": 166.46,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 192,
+    "city": "nagpur",
+    "address": "MovieMax, 4th Floor, Variety Square, Sitabuldi, Nagpur, Maharashtra 440012, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 8, "seatsPerRow": 14, "seatCount": 112, "sectionPrice": 130 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 200 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 270 }
+    ],
+    "screenFormats": ["2D", "3D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": ["Screen 2"],
+    "contactPhone": "+91 86554 17094",
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Panchsheel Cinema: Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 160.53,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 152,
+    "city": "nagpur",
+    "address": "Panchsheel Square 1, New Ramdaspeth, Panchshil Chowk, Nagpur, Maharashtra 440012, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 120 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 4, "seatsPerRow": 12, "seatCount": 48, "sectionPrice": 190 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 260 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  },
+  {
+    "theaterName": "Skylight (Sangam) Cinema: Nagpur",
+    "noOfScreens": 1,
+    "averageMoviePrice": 172.68,
+    "noOfTimeSlots": 4,
+    "noOfSeatArrangementsPerSection": 3,
+    "noOfSeats": 164,
+    "city": "nagpur",
+    "address": "No.369-A, Ayab Layout, Tiranga Square, Sakkardara, Nagpur, Maharashtra 440009, India",
+    "timeSlots": [
+      { "label": "Morning", "startTime": "10:00", "endTime": "12:45" },
+      { "label": "Afternoon", "startTime": "13:15", "endTime": "16:00" },
+      { "label": "Evening", "startTime": "16:30", "endTime": "19:15" },
+      { "label": "Night", "startTime": "19:45", "endTime": "22:30" }
+    ],
+    "seatSections": [
+      { "sectionName": "Regular", "arrangementType": "REGULAR", "rows": 6, "seatsPerRow": 14, "seatCount": 84, "sectionPrice": 130 },
+      { "sectionName": "Premium", "arrangementType": "PREMIUM", "rows": 5, "seatsPerRow": 12, "seatCount": 60, "sectionPrice": 200 },
+      { "sectionName": "VIP", "arrangementType": "VIP", "rows": 2, "seatsPerRow": 10, "seatCount": 20, "sectionPrice": 270 }
+    ],
+    "screenFormats": ["2D"],
+    "movieTimeSlots": ["10:00", "13:15", "16:30", "19:45"],
+    "reserved3DScreens": [],
+    "bookingStatus": "CONFIRMED",
+    "isActive": true
+  }
+]

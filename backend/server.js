@@ -7,7 +7,7 @@ import morgan from "morgan";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
-import organizerRoutes from "./routes/organizerRoutes.js";
+import managementRoutes from "./routes/managementRoutes.js";
 
 dotenv.config({ path: "./.env" });
 
@@ -31,8 +31,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/v1/admin", adminRoutes);
-app.use("/api/organizer", organizerRoutes);
-app.use("/api/v1/organizer", organizerRoutes);
+app.use("/api/management", managementRoutes);
+app.use("/api/v1/management", managementRoutes);
 
 const PORT = process.env.PORT || 5000;
 

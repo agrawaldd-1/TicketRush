@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 
-export default function OrganizerGuard({ currentUser, children }) {
+export default function ManagementGuard({ currentUser, children }) {
   if (!currentUser) {
     return (
       <div className="mx-auto max-w-[540px] px-4 py-12 text-center">
@@ -12,7 +12,7 @@ export default function OrganizerGuard({ currentUser, children }) {
             Sign In Required
           </h1>
           <p className="mb-5 text-sm text-tr-espresso">
-            Please sign in with an <strong>ORGANIZER</strong> account to access this page.
+            Please sign in with a <strong>MANAGEMENT</strong> account to access this page.
           </p>
           <Link
             to="/login"
@@ -25,17 +25,17 @@ export default function OrganizerGuard({ currentUser, children }) {
     );
   }
 
-  if (currentUser.role !== "ORGANIZER") {
+  if (currentUser.role !== "MANAGEMENT") {
     return (
       <div className="mx-auto max-w-[540px] px-4 py-12 text-center">
         <div className="rounded-[22px] border border-tr-tan bg-tr-moonrise p-8 shadow-tr-card">
           <Lock size={28} className="mx-auto mb-3 text-tr-ochre" />
           <h1 className="font-display mb-2 text-2xl font-bold text-tr-brown">
-            Organizer Role Required
+            Management Role Required
           </h1>
           <p className="mb-5 text-sm text-tr-espresso">
             You are signed in as <strong>{currentUser.role}</strong>. Only{" "}
-            <strong>ORGANIZER</strong> accounts can book theaters and manage event/movie bookings.
+            <strong>MANAGEMENT</strong> accounts can access Movie Timetable & Event Booking.
           </p>
           <div className="flex justify-center gap-3">
             <Link

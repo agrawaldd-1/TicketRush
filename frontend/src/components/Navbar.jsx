@@ -3,11 +3,13 @@ import { Link, NavLink } from "react-router-dom";
 import {
   Home,
   IndianRupee,
-  Building2,
   Clapperboard,
   BarChart3,
   Users,
+  Film,
+  Ticket,
   CreditCard,
+  Mic2,
   User,
   LogIn,
   UserPlus,
@@ -17,7 +19,7 @@ import { TicketRushLogo } from "./BrandMark";
 
 export default function Navbar({ currentUser, onLogout }) {
   const isAdmin = currentUser?.role === "ADMIN";
-  const isOrganizer = currentUser?.role === "ORGANIZER";
+  const isManagement = currentUser?.role === "MANAGEMENT";
 
   const navLinkClass = ({ isActive }) =>
     `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold no-underline transition whitespace-nowrap ${
@@ -49,9 +51,9 @@ export default function Navbar({ currentUser, onLogout }) {
                 <IndianRupee size={14} />
                 Revenue
               </NavLink>
-              <NavLink to="/admin/venues" className={navLinkClass}>
-                <Building2 size={14} />
-                Venues
+              <NavLink to="/admin/book-theaters" className={navLinkClass}>
+                <Clapperboard size={14} />
+                Book Theater
               </NavLink>
               <NavLink to="/admin/activity" className={navLinkClass}>
                 <BarChart3 size={14} />
@@ -61,6 +63,14 @@ export default function Navbar({ currentUser, onLogout }) {
                 <Users size={14} />
                 Users
               </NavLink>
+              <NavLink to="/admin/events" className={navLinkClass}>
+                <Film size={14} />
+                Events
+              </NavLink>
+              <NavLink to="/admin/bookings" className={navLinkClass}>
+                <Ticket size={14} />
+                Bookings
+              </NavLink>
               <NavLink to="/admin/payments" className={navLinkClass}>
                 <CreditCard size={14} />
                 Payments
@@ -68,11 +78,17 @@ export default function Navbar({ currentUser, onLogout }) {
             </>
           )}
 
-          {isOrganizer && (
-            <NavLink to="/organizer/book-theaters" className={navLinkClass}>
-              <Clapperboard size={14} />
-              Book Theater
-            </NavLink>
+          {isManagement && (
+            <>
+              <NavLink to="/management/book-movies" className={navLinkClass}>
+                <Film size={14} />
+                Book Movie
+              </NavLink>
+              <NavLink to="/management/events" className={navLinkClass}>
+                <Mic2 size={14} />
+                Event Booking
+              </NavLink>
+            </>
           )}
 
           {currentUser && (

@@ -5,17 +5,20 @@ import api from "./services/api.js";
 import { getProfile } from "./services/authService.js";
 import Navbar from "./components/Navbar.jsx";
 import AdminGuard from "./components/AdminGuard.jsx";
-import OrganizerGuard from "./components/OrganizerGuard.jsx";
+import ManagementGuard from "./components/ManagementGuard.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import AdminRevenuePage from "./pages/AdminRevenuePage.jsx";
-import AdminVenuesPage from "./pages/AdminVenuesPage.jsx";
-import OrganizerBookTheaterPage from "./pages/OrganizerBookTheaterPage.jsx";
+import AdminBookTheaterPage from "./pages/AdminBookTheaterPage.jsx";
 import AdminActivityPage from "./pages/AdminActivityPage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
+import AdminEventsPage from "./pages/AdminEventsPage.jsx";
+import AdminBookingsPage from "./pages/AdminBookingsPage.jsx";
 import AdminPaymentsPage from "./pages/AdminPaymentsPage.jsx";
+import ManagementBookMoviePage from "./pages/ManagementBookMoviePage.jsx";
+import ManagementEventsPage from "./pages/ManagementEventsPage.jsx";
 
 export function App() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -112,19 +115,11 @@ export function App() {
               }
             />
             <Route
-              path="/admin/venues"
+              path="/admin/book-theaters"
               element={
                 <AdminGuard currentUser={currentUser}>
-                  <AdminVenuesPage />
+                  <AdminBookTheaterPage />
                 </AdminGuard>
-              }
-            />
-            <Route
-              path="/organizer/book-theaters"
-              element={
-                <OrganizerGuard currentUser={currentUser}>
-                  <OrganizerBookTheaterPage />
-                </OrganizerGuard>
               }
             />
             <Route
@@ -144,11 +139,43 @@ export function App() {
               }
             />
             <Route
+              path="/admin/events"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminEventsPage />
+                </AdminGuard>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <AdminGuard currentUser={currentUser}>
+                  <AdminBookingsPage />
+                </AdminGuard>
+              }
+            />
+            <Route
               path="/admin/payments"
               element={
                 <AdminGuard currentUser={currentUser}>
                   <AdminPaymentsPage />
                 </AdminGuard>
+              }
+            />
+            <Route
+              path="/management/book-movies"
+              element={
+                <ManagementGuard currentUser={currentUser}>
+                  <ManagementBookMoviePage />
+                </ManagementGuard>
+              }
+            />
+            <Route
+              path="/management/events"
+              element={
+                <ManagementGuard currentUser={currentUser}>
+                  <ManagementEventsPage />
+                </ManagementGuard>
               }
             />
             <Route

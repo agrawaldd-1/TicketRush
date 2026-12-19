@@ -89,3 +89,30 @@ export const getAllPaymentsForAdmin = async (params = {}) => {
   const response = await api.get("/admin/payments", authConfig(params));
   return response.data;
 };
+
+export const createBookTheater = async (data) => {
+  const response = await api.post("/admin/book-theaters", data, authConfig());
+  return response.data;
+};
+
+export const getBookTheaters = async (params = {}) => {
+  const response = await api.get("/admin/book-theaters", authConfig(params));
+  return response.data;
+};
+
+export const updateBookTheater = async (id, data) => {
+  const response = await api.patch(
+    `/admin/book-theaters/${id}`,
+    data,
+    authConfig()
+  );
+  return response.data;
+};
+
+export const deleteBookTheater = async (id) => {
+  const response = await api.delete(
+    `/admin/book-theaters/${id}`,
+    authConfig()
+  );
+  return response.data;
+};

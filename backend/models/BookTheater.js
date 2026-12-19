@@ -59,97 +59,97 @@ const BookTheaterSchema = new mongoose.Schema(
       min: [1, "At least 1 seat is required"],
     },
 
-    // Detailed optional breakdowns & organizer theater-booking metadata
-    organizerId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-      index: true,
+      // Detailed optional breakdowns & admin theater-booking metadata
+      adminId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+        index: true,
+      },
+      venueId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Venue",
+        default: null,
+      },
+      city: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        default: "",
+        index: true,
+      },
+      address: {
+        type: String,
+        trim: true,
+        default: "",
+      },
+      timeSlots: {
+        type: [TimeSlotSchema],
+        default: [],
+      },
+      seatSections: {
+        type: [SeatSectionSchema],
+        default: [],
+      },
+      screenFormats: {
+        type: [String],
+        enum: ["2D", "3D", "IMAX", "4DX", "DOLBY_ATMOS"],
+        default: ["2D"],
+      },
+      amenities: {
+        type: [String],
+        default: [],
+      },
+      bookingStartDate: {
+        type: Date,
+        default: Date.now,
+      },
+      bookingEndDate: {
+        type: Date,
+        default: null,
+      },
+      bookingStatus: {
+        type: String,
+        enum: ["PENDING", "CONFIRMED", "ACTIVE", "CANCELLED", "COMPLETED"],
+        default: "CONFIRMED",
+        index: true,
+      },
+      theaterRentalCost: {
+        type: Number,
+        min: 0,
+        default: 0,
+      },
+      estimatedDailyCapacity: {
+        type: Number,
+        min: 0,
+        default: 0,
+      },
+      estimatedDailyRevenue: {
+        type: Number,
+        min: 0,
+        default: 0,
+      },
+      contactPhone: {
+        type: String,
+        trim: true,
+        default: "",
+      },
+      contactEmail: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        default: "",
+      },
+      notes: {
+        type: String,
+        trim: true,
+        default: "",
+      },
+      isActive: {
+        type: Boolean,
+        default: true,
+      },
     },
-    venueId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Venue",
-      default: null,
-    },
-    city: {
-      type: String,
-      trim: true,
-      lowercase: true,
-      default: "",
-      index: true,
-    },
-    address: {
-      type: String,
-      trim: true,
-      default: "",
-    },
-    timeSlots: {
-      type: [TimeSlotSchema],
-      default: [],
-    },
-    seatSections: {
-      type: [SeatSectionSchema],
-      default: [],
-    },
-    screenFormats: {
-      type: [String],
-      enum: ["2D", "3D", "IMAX", "4DX", "DOLBY_ATMOS"],
-      default: ["2D"],
-    },
-    amenities: {
-      type: [String],
-      default: [],
-    },
-    bookingStartDate: {
-      type: Date,
-      default: Date.now,
-    },
-    bookingEndDate: {
-      type: Date,
-      default: null,
-    },
-    bookingStatus: {
-      type: String,
-      enum: ["PENDING", "CONFIRMED", "ACTIVE", "CANCELLED", "COMPLETED"],
-      default: "CONFIRMED",
-      index: true,
-    },
-    theaterRentalCost: {
-      type: Number,
-      min: 0,
-      default: 0,
-    },
-    estimatedDailyCapacity: {
-      type: Number,
-      min: 0,
-      default: 0,
-    },
-    estimatedDailyRevenue: {
-      type: Number,
-      min: 0,
-      default: 0,
-    },
-    contactPhone: {
-      type: String,
-      trim: true,
-      default: "",
-    },
-    contactEmail: {
-      type: String,
-      trim: true,
-      lowercase: true,
-      default: "",
-    },
-    notes: {
-      type: String,
-      trim: true,
-      default: "",
-    },
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
-  },
   { timestamps: true }
 );
 

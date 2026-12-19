@@ -14,6 +14,21 @@ const ScreenSlotSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const SelectedTheaterSchema = new mongoose.Schema(
+  {
+    theaterId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "BookTheater",
+      required: true,
+    },
+    theaterName: { type: String, trim: true, default: "" },
+    city: { type: String, trim: true, lowercase: true, default: "" },
+    basePrice: { type: Number, required: true, min: 0 },
+    finalPrice: { type: Number, min: 0, default: 0 },
+  },
+  { _id: false }
+);
+
 const BookMovieSchema = new mongoose.Schema(
   {
     managementId: {
@@ -22,11 +37,16 @@ const BookMovieSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    theaterId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "BookTheater",
-      required: true,
-      index: true,
+    cities: {
+      type: [String],
+      default: [],
+    },
+    theaters: {
+      type: [SelectedTheaterSchema],
+      validate: [
+        (val) => Array.isArray(val) && val.length > 0,
+        "At least one theater must be selected",
+      ],
     },
     movieTitle: {
       type: String,
@@ -56,21 +76,11 @@ const BookMovieSchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
-    basePrice: {
-      type: Number,
-      required: [true, "Base ticket price is required"],
-      min: [0, "Base price cannot be negative"],
-    },
     priceMultiplier: {
       type: Number,
       required: true,
       min: [0.5, "Price multiplier must be at least 0.5"],
       default: 1.0,
-    },
-    finalTicketPrice: {
-      type: Number,
-      min: 0,
-      default: 0,
     },
     // Screen-wise 2D / 3D timetable
     screenTimetable: {
@@ -85,9 +95,12 @@ const BookMovieSchema = new mongoose.Schema(
 );
 
 BookMovieSchema.pre("validate", function () {
-  const base = Number(this.basePrice || 0);
   const mult = Number(this.priceMultiplier || 1.0);
-  this.finalTicketPrice = Math.round(base * mult);
+  if (Array.isArray(this.theaters)) {
+    for (const t of this.theaters) {
+      t.finalPrice = Math.round(Number(t.basePrice || 0) * mult);
+    }
+  }
 });
 
 export const BookMovie =

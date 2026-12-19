@@ -7,15 +7,29 @@ import { ManagementEvent } from "../models/ManagementEvent.js";
  * Get Admin-booked theaters for Management to select when booking a movie
  * GET /api/v1/management/theaters
  */
-export const getRegisteredTheatersForManagement = async (_req, res) => {
+export const getRegisteredTheatersForManagement = async (req, res) => {
   try {
-    const theaters = await BookTheater.find({ isActive: true })
-      .select("theaterName city noOfScreens averageMoviePrice noOfTimeSlots screenFormats")
-      .sort({ theaterName: 1 });
+    const { city } = req.query;
+    const filter = { isActive: true };
+    if (city && String(city).trim() && String(city).toUpperCase() !== "ALL") {
+      filter.city = String(city).trim().toLowerCase();
+    }
+
+    const [theaters, allCities] = await Promise.all([
+      BookTheater.find(filter)
+        .select(
+          "theaterName city noOfScreens averageMoviePrice noOfTimeSlots screenFormats"
+        )
+        .sort({ city: 1, theaterName: 1 }),
+      BookTheater.distinct("city", { isActive: true }),
+    ]);
+
+    const cities = allCities.filter(Boolean).sort();
 
     return res.status(200).json({
       success: true,
       count: theaters.length,
+      cities,
       theaters,
     });
   } catch (error) {
@@ -31,42 +45,77 @@ export const getRegisteredTheatersForManagement = async (_req, res) => {
 export const createBookMovie = async (req, res) => {
   try {
     const {
-      theaterId,
+      cities = [],
+      theaters = [],
       movieTitle,
       movieCategory = "NORMAL",
       bookDate,
       dayType = "NORMAL_DAY",
       specialDayLabel = "",
-      basePrice,
       priceMultiplier = 1.0,
       screenTimetable = [],
     } = req.body;
 
-    if (!theaterId || !movieTitle || !bookDate || basePrice === undefined) {
+    if (
+      !Array.isArray(theaters) ||
+      theaters.length === 0 ||
+      !movieTitle ||
+      !bookDate
+    ) {
       return res.status(400).json({
         success: false,
-        message: "theaterId, movieTitle, bookDate, and basePrice are required",
+        message:
+          "theaters (at least 1), movieTitle, and bookDate are required",
       });
     }
 
-    if (!mongoose.Types.ObjectId.isValid(theaterId)) {
-      return res.status(400).json({ success: false, message: "Invalid theaterId" });
+    const theaterIds = theaters.map((t) => t.theaterId || t._id || t);
+    const invalidId = theaterIds.find((id) => !mongoose.Types.ObjectId.isValid(id));
+    if (invalidId) {
+      return res.status(400).json({ success: false, message: "Invalid theaterId in selection" });
     }
 
-    const theater = await BookTheater.findById(theaterId);
-    if (!theater) {
-      return res.status(404).json({ success: false, message: "Theater not found" });
+    const existingTheaters = await BookTheater.find({
+      _id: { $in: theaterIds },
+    }).select("theaterName city averageMoviePrice");
+
+    if (existingTheaters.length !== theaterIds.length) {
+      return res.status(404).json({
+        success: false,
+        message: "One or more selected theaters were not found",
+      });
     }
+
+    const theaterMap = new Map(
+      existingTheaters.map((doc) => [doc._id.toString(), doc])
+    );
+
+    const normalizedTheaters = theaters.map((item) => {
+      const tid = String(item.theaterId || item._id || item);
+      const doc = theaterMap.get(tid);
+      const basePrice =
+        item.basePrice !== undefined && item.basePrice !== ""
+          ? Number(item.basePrice)
+          : Number(doc.averageMoviePrice || 0);
+      return {
+        theaterId: doc._id,
+        theaterName: doc.theaterName,
+        city: doc.city || "",
+        basePrice,
+      };
+    });
 
     const bookMovie = await BookMovie.create({
       managementId: req.user.id,
-      theaterId,
+      cities: Array.isArray(cities)
+        ? cities.map((c) => String(c).trim().toLowerCase()).filter(Boolean)
+        : [],
+      theaters: normalizedTheaters,
       movieTitle: String(movieTitle).trim(),
       movieCategory,
       bookDate: new Date(bookDate),
       dayType,
       specialDayLabel: String(specialDayLabel || "").trim(),
-      basePrice: Number(basePrice),
       priceMultiplier: Number(priceMultiplier || 1.0),
       screenTimetable,
     });
@@ -91,7 +140,6 @@ export const createBookMovie = async (req, res) => {
 export const getBookMovies = async (req, res) => {
   try {
     const movies = await BookMovie.find({ managementId: req.user.id })
-      .populate("theaterId", "theaterName city noOfScreens")
       .sort({ bookDate: -1, createdAt: -1 });
 
     return res.status(200).json({

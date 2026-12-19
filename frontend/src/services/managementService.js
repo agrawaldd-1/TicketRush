@@ -8,8 +8,8 @@ const authConfig = (params) => {
   };
 };
 
-export const getRegisteredTheaters = async () => {
-  const response = await api.get("/management/theaters", authConfig());
+export const getRegisteredTheaters = async (params = {}) => {
+  const response = await api.get("/management/theaters", authConfig(params));
   return response.data;
 };
 

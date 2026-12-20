@@ -392,3 +392,63 @@ export const getPublicMovieDetails = async (req, res) => {
         });
     }
 };
+
+export const getPublicEventDetails = async (req, res) => {
+    try {
+        const { eventId } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(eventId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event id",
+            });
+        }
+
+        const event = await ManagementEvent.findById(eventId).lean();
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found",
+            });
+        }
+
+        const bookedAgg = await UserBooking.aggregate([
+            {
+                $match: {
+                    bookingType: "EVENT",
+                    eventId: new mongoose.Types.ObjectId(eventId),
+                    status: "CONFIRMED",
+                },
+            },
+            {
+                $group: {
+                    _id: null,
+                    total: { $sum: "$ticketCount" },
+                },
+            },
+        ]);
+
+        const bookedTickets = Number(bookedAgg[0]?.total || 0);
+        const remainingTickets = Math.max(
+            0,
+            Number(event.totalTickets || 0) - bookedTickets
+        );
+
+        res.set("Cache-Control", "no-store");
+
+        return res.status(200).json({
+            success: true,
+            event,
+            bookedTickets,
+            remainingTickets,
+        });
+    } catch (error) {
+        console.error("Get Public Event Details Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error",
+        });
+    }
+};

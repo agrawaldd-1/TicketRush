@@ -4,6 +4,7 @@ import Razorpay from "razorpay";
 
 import { BookMovie } from "../models/BookMovie.js";
 import { BookTheater } from "../models/BookTheater.js";
+import { ManagementEvent } from "../models/ManagementEvent.js";
 import { Movie } from "../models/Movie.js";
 import { UserBooking } from "../models/UserBooking.js";
 import {
@@ -397,6 +398,256 @@ export const getMyBookings = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Internal server error",
+        });
+    }
+};
+
+const validateEventAndTickets = async ({ eventId, ticketCount }) => {
+    if (!eventId || !mongoose.Types.ObjectId.isValid(eventId)) {
+        return {
+            status: 400,
+            message: "Valid eventId is required",
+        };
+    }
+
+    const qty = Number(ticketCount);
+
+    if (!Number.isInteger(qty) || qty < 1 || qty > 10) {
+        return {
+            status: 400,
+            message: "Please select between 1 and 10 tickets",
+        };
+    }
+
+    const event = await ManagementEvent.findById(eventId);
+
+    if (!event) {
+        return {
+            status: 404,
+            message: "Event not found",
+        };
+    }
+
+    const bookedAgg = await UserBooking.aggregate([
+        {
+            $match: {
+                bookingType: "EVENT",
+                eventId: new mongoose.Types.ObjectId(eventId),
+                status: "CONFIRMED",
+            },
+        },
+        {
+            $group: {
+                _id: null,
+                total: { $sum: "$ticketCount" },
+            },
+        },
+    ]);
+
+    const bookedTickets = Number(bookedAgg[0]?.total || 0);
+    const remainingTickets = Math.max(
+        0,
+        Number(event.totalTickets || 0) - bookedTickets
+    );
+
+    if (qty > remainingTickets) {
+        return {
+            status: 409,
+            message:
+                remainingTickets === 0
+                    ? "Sorry, this event is sold out"
+                    : `Only ${remainingTickets} ticket(s) left for this event`,
+        };
+    }
+
+    const totalAmount = Math.round(Number(event.eventPrice || 0) * qty);
+
+    return {
+        event,
+        qty,
+        remainingTickets,
+        totalAmount,
+    };
+};
+
+export const createEventBookingOrder = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "User not authenticated",
+            });
+        }
+
+        const razorpay = getRazorpayClient();
+
+        if (!razorpay) {
+            return res.status(500).json({
+                success: false,
+                message: "Razorpay keys are not configured on the server",
+            });
+        }
+
+        const { eventId, ticketCount } = req.body;
+
+        const validation = await validateEventAndTickets({
+            eventId,
+            ticketCount,
+        });
+
+        if (validation.status) {
+            return res.status(validation.status).json({
+                success: false,
+                message: validation.message,
+            });
+        }
+
+        const { totalAmount, qty, remainingTickets } = validation;
+
+        const order = await razorpay.orders.create({
+            amount: Math.round(totalAmount * 100),
+            currency: "INR",
+            receipt: `tr_ev_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
+            notes: {
+                userId: String(userId),
+                eventId: String(eventId),
+                ticketCount: String(qty),
+            },
+        });
+
+        return res.status(200).json({
+            success: true,
+            orderId: order.id,
+            amount: order.amount,
+            currency: order.currency,
+            totalAmount,
+            remainingTickets,
+            keyId: process.env.RAZORPAY_KEY_ID,
+        });
+    } catch (error) {
+        console.error("Create Event Booking Order Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to initiate Razorpay payment order",
+        });
+    }
+};
+
+export const verifyEventBookingPayment = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "User not authenticated",
+            });
+        }
+
+        const {
+            razorpay_order_id,
+            razorpay_payment_id,
+            razorpay_signature,
+            eventId,
+            ticketCount,
+        } = req.body;
+
+        if (
+            !razorpay_order_id ||
+            !razorpay_payment_id ||
+            !razorpay_signature
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Missing Razorpay payment verification details",
+            });
+        }
+
+        const keySecret = process.env.RAZORPAY_KEY_SECRET;
+
+        if (!keySecret) {
+            return res.status(500).json({
+                success: false,
+                message: "Razorpay secret is not configured on the server",
+            });
+        }
+
+        const expectedSignature = crypto
+            .createHmac("sha256", keySecret)
+            .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+            .digest("hex");
+
+        if (expectedSignature !== razorpay_signature) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid Razorpay payment signature",
+            });
+        }
+
+        const validation = await validateEventAndTickets({
+            eventId,
+            ticketCount,
+        });
+
+        if (validation.status) {
+            return res.status(validation.status).json({
+                success: false,
+                message: validation.message,
+            });
+        }
+
+        const { event, qty, totalAmount } = validation;
+
+        const bookingCode = `TR-${crypto
+            .randomBytes(4)
+            .toString("hex")
+            .toUpperCase()}`;
+
+        const booking = await UserBooking.create({
+            bookingCode,
+            userId,
+            bookingType: "EVENT",
+            eventId: event._id,
+            eventTitle: event.eventTitle,
+            city: event.city,
+            bookDate: event.eventDate,
+            ticketCount: qty,
+            totalAmount,
+            paymentMode: "RAZORPAY",
+            razorpayOrderId: razorpay_order_id,
+            razorpayPaymentId: razorpay_payment_id,
+            status: "CONFIRMED",
+        });
+
+        let emailSent = false;
+
+        if (req.user?.email) {
+            const mailResult = await sendTicketConfirmationEmail({
+                to: req.user.email,
+                userName: req.user.name,
+                booking,
+                posterUrl: event.posterUrl || "",
+                venue: event.venue || "",
+            });
+
+            emailSent = Boolean(mailResult?.sent);
+        }
+
+        return res.status(201).json({
+            success: true,
+            message: "Event tickets booked successfully",
+            booking,
+            emailSent,
+        });
+    } catch (error) {
+        console.error("Verify Event Booking Payment Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to verify payment and confirm event booking",
         });
     }
 };

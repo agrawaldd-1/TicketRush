@@ -11,6 +11,7 @@ import DashboardGuard from "./components/DashboardGuard.jsx";
 import RunningDashboardPage from "./pages/RunningDashboardPage.jsx";
 import MovieDetailsDashboardPage from "./pages/MovieDetailsDashboardPage.jsx";
 import MovieSeatLayoutPage from "./pages/MovieSeatLayoutPage.jsx";
+import EventBookingPage from "./pages/EventBookingPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -185,6 +186,17 @@ export function App() {
                   <Navigate to="/dashboard" replace />
                 ) : (
                   <MovieSeatLayoutPage currentUser={currentUser} />
+                )
+              }
+            />
+            <Route
+              path="/book-event/:eventId"
+              element={
+                currentUser?.role === "ADMIN" ||
+                currentUser?.role === "MANAGEMENT" ? (
+                  <Navigate to="/dashboard" replace />
+                ) : (
+                  <EventBookingPage currentUser={currentUser} />
                 )
               }
             />

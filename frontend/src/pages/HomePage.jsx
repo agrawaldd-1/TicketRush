@@ -200,6 +200,12 @@ export default function HomePage({
                   </span>
                   <span>{new Date(ev.eventDate).toLocaleDateString()}</span>
                 </div>
+                <Link
+                  to={`/book-event/${ev._id}`}
+                  className="block w-full rounded-xl bg-[#7A5A44] py-2 text-center text-xs font-bold text-[#FFFAF1] no-underline transition hover:bg-[#AF734A]"
+                >
+                  Book Tickets
+                </Link>
               </div>
             ))}
           </div>

@@ -100,6 +100,7 @@ export const sendTicketConfirmationEmail = async ({
     userName,
     booking,
     posterUrl = "",
+    venue = "",
 }) => {
     if (!to || !booking) {
         return {
@@ -108,6 +109,8 @@ export const sendTicketConfirmationEmail = async ({
         };
     }
 
+    const isEvent = booking.bookingType === "EVENT";
+    const title = isEvent ? booking.eventTitle : booking.movieTitle;
     const seatList = (booking.seats || [])
         .map((s) => `${s.seatLabel} (${s.sectionName})`)
         .join(", ");
@@ -124,13 +127,21 @@ export const sendTicketConfirmationEmail = async ({
     const subject = `TicketRush: Your ticket is booked! (${booking.bookingCode})`;
 
     const text = [
-        `Hello ${userName || "Movie Lover"},`,
+        `Hello ${userName || "TicketRush User"},`,
         "",
-        `Your ticket for "${booking.movieTitle}" (${booking.movieFormat}) is confirmed!`,
+        isEvent
+            ? `Your ${booking.ticketCount} ticket(s) for "${title}" are confirmed!`
+            : `Your ticket for "${title}" (${booking.movieFormat}) is confirmed!`,
         `Booking Code: ${booking.bookingCode}`,
-        `Theater: ${booking.theaterName} (${booking.city})`,
-        `Screen & Slot: ${booking.screenNumber} | ${formattedDate} at ${booking.timeSlot}`,
-        `Seats: ${seatList}`,
+        isEvent
+            ? `Venue: ${venue || "Event Venue"} (${booking.city})`
+            : `Theater: ${booking.theaterName} (${booking.city})`,
+        isEvent
+            ? `Event Date: ${formattedDate}`
+            : `Screen & Slot: ${booking.screenNumber} | ${formattedDate} at ${booking.timeSlot}`,
+        isEvent
+            ? `Tickets: ${booking.ticketCount}`
+            : `Seats: ${seatList}`,
         `Total Paid: ₹${booking.totalAmount}`,
         booking.razorpayPaymentId
             ? `Razorpay Payment ID: ${booking.razorpayPaymentId}`
@@ -144,7 +155,7 @@ export const sendTicketConfirmationEmail = async ({
 
     const posterBlock = posterUrl
         ? `<div style="margin-bottom:16px;text-align:center;">
-               <img src="${posterUrl}" alt="${booking.movieTitle}" style="max-width:180px;border-radius:12px;border:1px solid #C0A891;" />
+               <img src="${posterUrl}" alt="${title}" style="max-width:180px;border-radius:12px;border:1px solid #C0A891;" />
            </div>`
         : "";
 
@@ -153,7 +164,7 @@ export const sendTicketConfirmationEmail = async ({
             <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #C0A891;border-radius:16px;padding:24px;">
                 <h2 style="margin:0 0 6px;color:#3B271D;">Your Ticket Is Booked!</h2>
                 <p style="margin:0 0 18px;color:#7A5A44;font-size:14px;">
-                    Hello ${userName || "Movie Lover"}, your seats are confirmed.
+                    Hello ${userName || "TicketRush User"}, your booking is confirmed.
                 </p>
                 ${posterBlock}
                 <table style="width:100%;border-collapse:collapse;font-size:14px;background:#FFFAF1;border-radius:12px;">
@@ -162,20 +173,30 @@ export const sendTicketConfirmationEmail = async ({
                         <td style="padding:10px 14px;font-weight:bold;text-align:right;">${booking.bookingCode}</td>
                     </tr>
                     <tr>
-                        <td style="padding:10px 14px;color:#7A5A44;">Movie</td>
-                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${booking.movieTitle} (${booking.movieFormat})</td>
+                        <td style="padding:10px 14px;color:#7A5A44;">${isEvent ? "Event" : "Movie"}</td>
+                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${
+                            isEvent ? title : `${title} (${booking.movieFormat})`
+                        }</td>
                     </tr>
                     <tr>
-                        <td style="padding:10px 14px;color:#7A5A44;">Theater</td>
-                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${booking.theaterName}</td>
+                        <td style="padding:10px 14px;color:#7A5A44;">${isEvent ? "Venue" : "Theater"}</td>
+                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${
+                            isEvent ? `${venue || "Venue"}, ${booking.city}` : booking.theaterName
+                        }</td>
                     </tr>
                     <tr>
-                        <td style="padding:10px 14px;color:#7A5A44;">Screen &amp; Showtime</td>
-                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${booking.screenNumber} · ${formattedDate} · ${booking.timeSlot}</td>
+                        <td style="padding:10px 14px;color:#7A5A44;">${isEvent ? "Event Date" : "Screen &amp; Showtime"}</td>
+                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${
+                            isEvent
+                                ? formattedDate
+                                : `${booking.screenNumber} · ${formattedDate} · ${booking.timeSlot}`
+                        }</td>
                     </tr>
                     <tr>
-                        <td style="padding:10px 14px;color:#7A5A44;">Seats</td>
-                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${seatList}</td>
+                        <td style="padding:10px 14px;color:#7A5A44;">${isEvent ? "Tickets" : "Seats"}</td>
+                        <td style="padding:10px 14px;font-weight:bold;text-align:right;">${
+                            isEvent ? booking.ticketCount : seatList
+                        }</td>
                     </tr>
                     <tr>
                         <td style="padding:10px 14px;color:#7A5A44;border-top:1px solid #C0A891;">Total Paid</td>

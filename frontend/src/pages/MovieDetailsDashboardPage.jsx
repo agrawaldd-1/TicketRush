@@ -346,15 +346,16 @@ export default function MovieDetailsDashboardPage({
 
                   <div className="flex flex-wrap gap-2.5 sm:flex-1">
                     {row.slots.map((slot, sIdx) => (
-                      <div
+                      <Link
                         key={sIdx}
-                        className="rounded-lg border border-emerald-600 bg-white px-4 py-2 text-center text-xs font-bold text-emerald-700 shadow-xs transition hover:bg-emerald-50"
+                        to={`/book-movie/${row.scheduleId}?theaterId=${row.theaterId}&timeSlot=${encodeURIComponent(slot)}`}
+                        className="rounded-lg border border-emerald-600 bg-white px-4 py-2 text-center text-xs font-bold text-emerald-700 no-underline shadow-xs transition hover:bg-emerald-50"
                       >
                         <div>{slot}</div>
                         <div className="text-[10px] font-semibold text-[#7A5A44]">
                           {row.movieFormat} · {row.assignedScreen}
                         </div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 </div>

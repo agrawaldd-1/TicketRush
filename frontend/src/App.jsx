@@ -10,6 +10,7 @@ import ManagementGuard from "./components/ManagementGuard.jsx";
 import DashboardGuard from "./components/DashboardGuard.jsx";
 import RunningDashboardPage from "./pages/RunningDashboardPage.jsx";
 import MovieDetailsDashboardPage from "./pages/MovieDetailsDashboardPage.jsx";
+import MovieSeatLayoutPage from "./pages/MovieSeatLayoutPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -173,6 +174,17 @@ export function App() {
                     selectedCity={selectedCity}
                     onOpenCityModal={() => setShowCityModal(true)}
                   />
+                )
+              }
+            />
+            <Route
+              path="/book-movie/:scheduleId"
+              element={
+                currentUser?.role === "ADMIN" ||
+                currentUser?.role === "MANAGEMENT" ? (
+                  <Navigate to="/dashboard" replace />
+                ) : (
+                  <MovieSeatLayoutPage currentUser={currentUser} />
                 )
               }
             />

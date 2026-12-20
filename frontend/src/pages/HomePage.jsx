@@ -196,7 +196,7 @@ export default function HomePage({
                   </span>
                   <span>
                     <Ticket className="inline h-3.5 w-3.5 mr-1" />
-                    {ev.totalTickets} tickets
+                    {ev.availableTickets ?? ev.totalTickets} tickets left
                   </span>
                   <span>{new Date(ev.eventDate).toLocaleDateString()}</span>
                 </div>

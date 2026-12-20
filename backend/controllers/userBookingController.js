@@ -9,6 +9,8 @@ import { Movie } from "../models/Movie.js";
 import { UserBooking } from "../models/UserBooking.js";
 import {
     getActiveLockedSeats,
+    getEventLockedTicketCount,
+    releaseEventLockForUser,
     releaseRoomLocksForSeats,
 } from "../sockets/socketIO.js";
 import { sendTicketConfirmationEmail } from "../utils/mailer.js";
@@ -339,6 +341,8 @@ export const verifyMovieBookingPayment = async (req, res) => {
             cleanSeatLabels
         );
 
+        releaseEventLockForUser(eventId, userId, qty);
+
         let emailSent = false;
 
         if (req.user?.email) {
@@ -402,7 +406,7 @@ export const getMyBookings = async (req, res) => {
     }
 };
 
-const validateEventAndTickets = async ({ eventId, ticketCount }) => {
+const validateEventAndTickets = async ({ eventId, ticketCount, userId }) => {
     if (!eventId || !mongoose.Types.ObjectId.isValid(eventId)) {
         return {
             status: 400,
@@ -445,9 +449,10 @@ const validateEventAndTickets = async ({ eventId, ticketCount }) => {
     ]);
 
     const bookedTickets = Number(bookedAgg[0]?.total || 0);
+    const lockedByOthers = getEventLockedTicketCount(eventId, userId);
     const remainingTickets = Math.max(
         0,
-        Number(event.totalTickets || 0) - bookedTickets
+        Number(event.totalTickets || 0) - bookedTickets - lockedByOthers
     );
 
     if (qty > remainingTickets) {
@@ -455,8 +460,8 @@ const validateEventAndTickets = async ({ eventId, ticketCount }) => {
             status: 409,
             message:
                 remainingTickets === 0
-                    ? "Sorry, this event is sold out"
-                    : `Only ${remainingTickets} ticket(s) left for this event`,
+                    ? "Sorry, remaining tickets are sold out or held by other users"
+                    : `Only ${remainingTickets} ticket(s) available for this event`,
         };
     }
 
@@ -495,6 +500,7 @@ export const createEventBookingOrder = async (req, res) => {
         const validation = await validateEventAndTickets({
             eventId,
             ticketCount,
+            userId,
         });
 
         if (validation.status) {
@@ -590,6 +596,7 @@ export const verifyEventBookingPayment = async (req, res) => {
         const validation = await validateEventAndTickets({
             eventId,
             ticketCount,
+            userId,
         });
 
         if (validation.status) {
@@ -621,6 +628,8 @@ export const verifyEventBookingPayment = async (req, res) => {
             razorpayPaymentId: razorpay_payment_id,
             status: "CONFIRMED",
         });
+
+        releaseEventLockForUser(eventId, userId, qty);
 
         let emailSent = false;
 

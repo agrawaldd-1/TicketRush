@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { io } from "socket.io-client";
 import {
   ArrowLeft,
   Calendar,
@@ -9,22 +10,36 @@ import {
   Minus,
   Plus,
   Ticket,
+  Timer,
 } from "lucide-react";
 import api from "../services/api.js";
 import { formatINR } from "../utils/formatters.js";
 
+const formatCountdown = (ms) => {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+};
+
 export default function EventBookingPage({ currentUser }) {
   const { eventId } = useParams();
   const navigate = useNavigate();
+  const currentUserId = String(currentUser?._id || currentUser?.id || "");
 
   const [event, setEvent] = useState(null);
   const [remainingTickets, setRemainingTickets] = useState(0);
+  const [totalLockedTickets, setTotalLockedTickets] = useState(0);
+  const [myHold, setMyHold] = useState(null);
+  const [nowTick, setNowTick] = useState(() => Date.now());
   const [ticketCount, setTicketCount] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [paying, setPaying] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
+
+  const socketRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -35,6 +50,7 @@ export default function EventBookingPage({ currentUser }) {
         if (!active) return;
         setEvent(res.data.event);
         setRemainingTickets(Number(res.data.remainingTickets || 0));
+        setTotalLockedTickets(Number(res.data.lockedTickets || 0));
         setLoading(false);
       })
       .catch((err) => {
@@ -48,11 +64,147 @@ export default function EventBookingPage({ currentUser }) {
     };
   }, [eventId]);
 
-  const maxSelectable = Math.min(10, remainingTickets);
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token || !eventId) {
+      return;
+    }
+
+    const socketOrigin = import.meta.env.VITE_API_URL
+      ? new URL(import.meta.env.VITE_API_URL, window.location.origin).origin
+      : window.location.origin;
+
+    const socket = io(socketOrigin, {
+      auth: { token },
+      transports: ["websocket", "polling"],
+    });
+
+    socketRef.current = socket;
+
+    socket.on("connect", () => {
+      socket.emit("joinEvent", { eventId });
+    });
+
+    socket.on("eventLocksSnapshot", ({ totalLockedTickets = 0, myHold: hold }) => {
+      setTotalLockedTickets(Number(totalLockedTickets || 0));
+      if (hold && hold.expiresAt > Date.now()) {
+        setMyHold(hold);
+        setTicketCount(hold.ticketCount);
+      } else {
+        setMyHold(null);
+      }
+    });
+
+    socket.on(
+      "eventLockUpdated",
+      ({
+        userId,
+        ticketCount: updatedCount,
+        expiresAt,
+        reason,
+        totalLockedTickets: updatedTotal,
+      }) => {
+        setTotalLockedTickets(Number(updatedTotal || 0));
+
+        if (currentUserId && String(userId) === currentUserId) {
+          if (expiresAt && expiresAt > Date.now() && updatedCount > 0) {
+            setMyHold({ ticketCount: updatedCount, expiresAt });
+          } else {
+            setMyHold(null);
+            if (reason === "expired") {
+              setNotice(
+                "Your 5-minute ticket hold expired and the tickets were released."
+              );
+            }
+          }
+        }
+      }
+    );
+
+    socket.on(
+      "eventTicketsBooked",
+      ({ bookedByUserId, bookedTicketCount = 0, totalLockedTickets: updatedTotal }) => {
+        setRemainingTickets((prev) =>
+          Math.max(0, prev - Number(bookedTicketCount || 0))
+        );
+        setTotalLockedTickets(Number(updatedTotal || 0));
+        if (currentUserId && String(bookedByUserId) === currentUserId) {
+          setMyHold(null);
+        }
+      }
+    );
+
+    socket.on("eventLockError", ({ message }) => {
+      setNotice(message || "Unable to hold tickets right now.");
+    });
+
+    return () => {
+      socket.disconnect();
+      socketRef.current = null;
+    };
+  }, [eventId, currentUserId]);
+
+  useEffect(() => {
+    if (!myHold || myHold.expiresAt <= Date.now()) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      const now = Date.now();
+      setNowTick(now);
+      if (myHold.expiresAt <= now) {
+        setMyHold(null);
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [myHold]);
+
+  const myHeldCount =
+    myHold && myHold.expiresAt > nowTick ? Number(myHold.ticketCount || 0) : 0;
+  const lockedByOthers = Math.max(0, totalLockedTickets - myHeldCount);
+  const unclaimedTickets = Math.max(0, remainingTickets - totalLockedTickets);
+  const maxSelectable = Math.min(10, unclaimedTickets + myHeldCount);
   const totalAmount = Number(event?.eventPrice || 0) * ticketCount;
 
+  const handleToggleHold = () => {
+    setNotice("");
+    const token = localStorage.getItem("token");
+    if (!currentUser || !token) {
+      setNotice("Please log in to freeze tickets.");
+      return;
+    }
+
+    if (myHold && myHold.expiresAt > nowTick) {
+      socketRef.current?.emit("unlockEventTickets", { eventId });
+      setMyHold(null);
+      return;
+    }
+
+    if (ticketCount > unclaimedTickets + myHeldCount || maxSelectable === 0) {
+      setNotice("Not enough tickets available to hold.");
+      return;
+    }
+
+    socketRef.current?.emit("lockEventTickets", {
+      eventId,
+      ticketCount,
+    });
+  };
+
+  const handleChangeCount = (nextCount) => {
+    setTicketCount(nextCount);
+    const token = localStorage.getItem("token");
+    if (currentUser && token) {
+      socketRef.current?.emit("lockEventTickets", {
+        eventId,
+        ticketCount: nextCount,
+      });
+    }
+  };
+
   const handleRazorpayPayment = async () => {
-    if (!event || paying || remainingTickets <= 0) return;
+    if (!event || paying || maxSelectable <= 0) return;
     setNotice("");
 
     const token = localStorage.getItem("token");
@@ -64,6 +216,13 @@ export default function EventBookingPage({ currentUser }) {
     if (!window.Razorpay) {
       setNotice("Razorpay checkout failed to load. Please refresh the page.");
       return;
+    }
+
+    if (!myHold || myHold.expiresAt <= Date.now()) {
+      socketRef.current?.emit("lockEventTickets", {
+        eventId,
+        ticketCount,
+      });
     }
 
     setPaying(true);
@@ -106,7 +265,7 @@ export default function EventBookingPage({ currentUser }) {
             });
 
             setConfirmedBooking(verifyRes.data.booking);
-            setRemainingTickets((prev) => Math.max(0, prev - ticketCount));
+            setMyHold(null);
           } catch (verifyErr) {
             setNotice(
               verifyErr?.response?.data?.message ||
@@ -278,12 +437,22 @@ export default function EventBookingPage({ currentUser }) {
                   year: "numeric",
                 })}
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2 text-sm font-bold text-[#3B271D]">
+              <div className="flex flex-wrap items-center gap-3 pt-2 text-sm font-bold text-[#3B271D]">
                 <span>Price: {formatINR(event.eventPrice)} / ticket</span>
                 <span className="inline-flex items-center gap-1 text-emerald-700">
                   <Ticket className="h-4 w-4" />
-                  {remainingTickets} tickets left
+                  {unclaimedTickets} tickets left
                 </span>
+                {myHeldCount > 0 && (
+                  <span className="rounded-full bg-[#EFE0BB] px-2.5 py-0.5 text-xs font-bold text-[#3B271D]">
+                    {myHeldCount} held by you
+                  </span>
+                )}
+                {lockedByOthers > 0 && (
+                  <span className="text-xs font-semibold text-[#AF734A]">
+                    ({lockedByOthers} held by others)
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -302,71 +471,107 @@ export default function EventBookingPage({ currentUser }) {
             </div>
           )}
 
-          {remainingTickets === 0 ? (
+          {maxSelectable === 0 ? (
             <div className="rounded-xl bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-700">
-              Sold Out — No tickets remaining for this event.
+              {remainingTickets === 0
+                ? "Sold Out — No tickets remaining for this event."
+                : "All remaining tickets are currently frozen by other users. Please check back shortly."}
             </div>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#C0A891]/60 bg-[#FFFAF1] p-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#7A5A44]">
-                  Select Tickets
-                </p>
-                <div className="mt-2 inline-flex items-center gap-3 rounded-xl border border-[#C0A891] bg-white px-3 py-1.5">
-                  <button
-                    type="button"
-                    disabled={ticketCount <= 1}
-                    onClick={() => setTicketCount((c) => Math.max(1, c - 1))}
-                    className="rounded-lg p-1 text-[#3B271D] hover:bg-[#EFE0BB]/50 disabled:opacity-40"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <span className="w-6 text-center text-base font-bold text-[#3B271D]">
-                    {ticketCount}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={ticketCount >= maxSelectable}
-                    onClick={() =>
-                      setTicketCount((c) => Math.min(maxSelectable, c + 1))
-                    }
-                    className="rounded-lg p-1 text-[#3B271D] hover:bg-[#EFE0BB]/50 disabled:opacity-40"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="text-right">
-                  <p className="text-[11px] font-semibold text-[#7A5A44]">
-                    Total Payable
+            <div className="space-y-4 rounded-xl border border-[#C0A891]/60 bg-[#FFFAF1] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#7A5A44]">
+                    Select Tickets
                   </p>
-                  <p className="font-serif text-2xl font-bold text-[#3B271D]">
-                    {formatINR(totalAmount)}
-                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    <div className="inline-flex items-center gap-3 rounded-xl border border-[#C0A891] bg-white px-3 py-1.5">
+                      <button
+                        type="button"
+                        disabled={ticketCount <= 1}
+                        onClick={() =>
+                          handleChangeCount(Math.max(1, ticketCount - 1))
+                        }
+                        className="rounded-lg p-1 text-[#3B271D] hover:bg-[#EFE0BB]/50 disabled:opacity-40"
+                      >
+                        <Minus className="h-4 w-4" />
+                      </button>
+                      <span className="w-6 text-center text-base font-bold text-[#3B271D]">
+                        {ticketCount}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={ticketCount >= maxSelectable}
+                        onClick={() =>
+                          handleChangeCount(
+                            Math.min(maxSelectable, ticketCount + 1)
+                          )
+                        }
+                        className="rounded-lg p-1 text-[#3B271D] hover:bg-[#EFE0BB]/50 disabled:opacity-40"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    {currentUser && (
+                      <button
+                        type="button"
+                        onClick={handleToggleHold}
+                        className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                          myHold && myHold.expiresAt > nowTick
+                            ? "border border-[#AF734A] bg-[#EFE0BB] text-[#3B271D]"
+                            : "border border-[#C0A891] bg-white text-[#7A5A44] hover:border-[#AF734A]"
+                        }`}
+                      >
+                        {myHold && myHold.expiresAt > nowTick
+                          ? "Release Hold"
+                          : "Freeze Tickets (5 min)"}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                {!currentUser ? (
-                  <Link
-                    to="/login"
-                    className="rounded-xl bg-[#AF734A] px-6 py-2.5 text-sm font-bold text-[#FFFAF1] no-underline hover:bg-[#7A5A44]"
-                  >
-                    Login to Pay
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={paying}
-                    onClick={handleRazorpayPayment}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#7A5A44] px-6 py-2.5 text-sm font-bold text-[#FFFAF1] hover:bg-[#AF734A] disabled:opacity-60"
-                  >
-                    {paying && <Loader2 className="h-4 w-4 animate-spin" />}
-                    {paying
-                      ? "Processing..."
-                      : `Pay ${formatINR(totalAmount)}`}
-                  </button>
-                )}
+                <div className="flex items-center gap-4">
+                  {myHold && myHold.expiresAt > nowTick && (
+                    <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#AF734A]/50 bg-[#EFE0BB]/70 px-3 py-1.5 text-xs font-bold text-[#3B271D]">
+                      <Timer className="h-4 w-4 text-[#AF734A]" />
+                      <span>
+                        Ticket hold:{" "}
+                        {formatCountdown(myHold.expiresAt - nowTick)}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="text-right">
+                    <p className="text-[11px] font-semibold text-[#7A5A44]">
+                      Total Payable
+                    </p>
+                    <p className="font-serif text-2xl font-bold text-[#3B271D]">
+                      {formatINR(totalAmount)}
+                    </p>
+                  </div>
+
+                  {!currentUser ? (
+                    <Link
+                      to="/login"
+                      className="rounded-xl bg-[#AF734A] px-6 py-2.5 text-sm font-bold text-[#FFFAF1] no-underline hover:bg-[#7A5A44]"
+                    >
+                      Login to Pay
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={paying}
+                      onClick={handleRazorpayPayment}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#7A5A44] px-6 py-2.5 text-sm font-bold text-[#FFFAF1] hover:bg-[#AF734A] disabled:opacity-60"
+                    >
+                      {paying && <Loader2 className="h-4 w-4 animate-spin" />}
+                      {paying
+                        ? "Processing..."
+                        : `Pay ${formatINR(totalAmount)}`}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           )}

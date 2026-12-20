@@ -4,7 +4,10 @@ import { BookMovie } from "../models/BookMovie.js";
 import { BookTheater } from "../models/BookTheater.js";
 import { ManagementEvent } from "../models/ManagementEvent.js";
 import { UserBooking } from "../models/UserBooking.js";
-import { getActiveLockedSeats } from "../sockets/socketIO.js";
+import {
+    getActiveLockedSeats,
+    getEventLockedTicketCount,
+} from "../sockets/socketIO.js";
 
 const parseTimeSlotMinutes = (slotStr) => {
     const raw = String(slotStr || "").trim().toUpperCase();
@@ -57,28 +60,78 @@ export const getPublicMoviesAndEvents = async (req, res) => {
         ].sort();
 
         let movies = [];
-        let events = [];
+        let rawEvents = [];
 
         if (rawCity && rawCity !== "all") {
             const movieIdsInCity = await BookMovie.find({
                 "theaters.city": rawCity,
             }).distinct("movieId");
 
-            [movies, events] = await Promise.all([
+            [movies, rawEvents] = await Promise.all([
                 Movie.find({ _id: { $in: movieIdsInCity }, isRunning: true }).sort({
                     createdAt: -1,
                 }),
-                ManagementEvent.find({ city: rawCity }).sort({
-                    eventDate: -1,
-                    createdAt: -1,
-                }),
+                ManagementEvent.find({ city: rawCity })
+                    .sort({
+                        eventDate: -1,
+                        createdAt: -1,
+                    })
+                    .lean(),
             ]);
         } else {
-            [movies, events] = await Promise.all([
+            [movies, rawEvents] = await Promise.all([
                 Movie.find({ isRunning: true }).sort({ createdAt: -1 }),
-                ManagementEvent.find({}).sort({ eventDate: -1, createdAt: -1 }),
+                ManagementEvent.find({})
+                    .sort({
+                        eventDate: -1,
+                        createdAt: -1,
+                    })
+                    .lean(),
             ]);
         }
+
+        const eventIds = rawEvents.map((ev) => ev._id);
+        const bookedByEvent = new Map();
+
+        if (eventIds.length > 0) {
+            const bookedAgg = await UserBooking.aggregate([
+                {
+                    $match: {
+                        bookingType: "EVENT",
+                        eventId: { $in: eventIds },
+                        status: "CONFIRMED",
+                    },
+                },
+                {
+                    $group: {
+                        _id: "$eventId",
+                        total: { $sum: "$ticketCount" },
+                    },
+                },
+            ]);
+
+            for (const row of bookedAgg) {
+                bookedByEvent.set(String(row._id), Number(row.total || 0));
+            }
+        }
+
+        const events = rawEvents.map((ev) => {
+            const booked = bookedByEvent.get(String(ev._id)) || 0;
+            const locked = getEventLockedTicketCount(ev._id);
+            const remainingTickets = Math.max(
+                0,
+                Number(ev.totalTickets || 0) - booked
+            );
+            const availableTickets = Math.max(0, remainingTickets - locked);
+
+            return {
+                ...ev,
+                bookedTickets: booked,
+                lockedTickets: locked,
+                remainingTickets,
+                availableTickets,
+            };
+        });
 
         res.set("Cache-Control", "no-store");
 
@@ -430,9 +483,14 @@ export const getPublicEventDetails = async (req, res) => {
         ]);
 
         const bookedTickets = Number(bookedAgg[0]?.total || 0);
+        const lockedTickets = getEventLockedTicketCount(eventId);
         const remainingTickets = Math.max(
             0,
             Number(event.totalTickets || 0) - bookedTickets
+        );
+        const availableTickets = Math.max(
+            0,
+            remainingTickets - lockedTickets
         );
 
         res.set("Cache-Control", "no-store");
@@ -441,7 +499,9 @@ export const getPublicEventDetails = async (req, res) => {
             success: true,
             event,
             bookedTickets,
+            lockedTickets,
             remainingTickets,
+            availableTickets,
         });
     } catch (error) {
         console.error("Get Public Event Details Error:", error);

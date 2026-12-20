@@ -1,15 +1,127 @@
+import mongoose from "mongoose";
 import { Server } from "socket.io";
 import jwt from "jsonwebtoken";
 
+import { ManagementEvent } from "../models/ManagementEvent.js";
 import { UserBooking } from "../models/UserBooking.js";
-import { getShowRoomId } from "../utils/showRoomId.js";
+import {
+    getShowRoomId,
+    getEventRoomId,
+} from "../utils/showRoomId.js";
 
 const SEAT_LOCK_DURATION_MS = 5 * 60 * 1000;
 
 // Map<roomId, Map<seatLabel, { userId, expiresAt, timeoutId }>>
 const showSeatLocks = new Map();
 
+// Map<eventRoomId, Map<userId, { ticketCount, expiresAt, timeoutId }>>
+const eventTicketLocks = new Map();
+
 let ioInstance = null;
+
+const getOrCreateEventLocks = (roomId) => {
+    if (!eventTicketLocks.has(roomId)) {
+        eventTicketLocks.set(roomId, new Map());
+    }
+
+    return eventTicketLocks.get(roomId);
+};
+
+const pruneExpiredEventLocks = (roomId) => {
+    const roomLocks = eventTicketLocks.get(roomId);
+
+    if (!roomLocks) {
+        return;
+    }
+
+    const now = Date.now();
+
+    for (const [uid, lock] of roomLocks.entries()) {
+        if (lock.expiresAt <= now) {
+            clearTimeout(lock.timeoutId);
+            roomLocks.delete(uid);
+        }
+    }
+
+    if (roomLocks.size === 0) {
+        eventTicketLocks.delete(roomId);
+    }
+};
+
+export const getEventLockedTicketCount = (eventId, excludeUserId = null) => {
+    const roomId = getEventRoomId(eventId);
+    pruneExpiredEventLocks(roomId);
+
+    const roomLocks = eventTicketLocks.get(roomId);
+
+    if (!roomLocks) {
+        return 0;
+    }
+
+    let total = 0;
+
+    for (const [uid, lock] of roomLocks.entries()) {
+        if (excludeUserId && String(uid) === String(excludeUserId)) {
+            continue;
+        }
+
+        total += Number(lock.ticketCount || 0);
+    }
+
+    return total;
+};
+
+export const getEventUserLock = (eventId, userId) => {
+    if (!eventId || !userId) {
+        return null;
+    }
+
+    const roomId = getEventRoomId(eventId);
+    pruneExpiredEventLocks(roomId);
+
+    const roomLocks = eventTicketLocks.get(roomId);
+    const lock = roomLocks?.get(String(userId));
+
+    if (!lock || lock.expiresAt <= Date.now()) {
+        return null;
+    }
+
+    return {
+        ticketCount: lock.ticketCount,
+        expiresAt: lock.expiresAt,
+    };
+};
+
+export const releaseEventLockForUser = (
+    eventId,
+    userId,
+    bookedTicketCount = 0
+) => {
+    const roomId = getEventRoomId(eventId);
+    const roomLocks = eventTicketLocks.get(roomId);
+
+    if (roomLocks) {
+        const existing = roomLocks.get(String(userId));
+
+        if (existing) {
+            clearTimeout(existing.timeoutId);
+            roomLocks.delete(String(userId));
+        }
+
+        if (roomLocks.size === 0) {
+            eventTicketLocks.delete(roomId);
+        }
+    }
+
+    if (ioInstance) {
+        ioInstance.to(roomId).emit("eventTicketsBooked", {
+            eventId: String(eventId),
+            bookedByUserId: String(userId),
+            bookedTicketCount,
+            totalLockedTickets: getEventLockedTicketCount(eventId),
+        });
+    }
+};
 
 const getOrCreateRoomLocks = (roomId) => {
     if (!showSeatLocks.has(roomId)) {
@@ -302,6 +414,190 @@ export const initializeSocket = (server) => {
                 });
             } catch (error) {
                 console.error("Unlock Seat Error:", error.message);
+            }
+        });
+
+        socket.on("joinEvent", ({ eventId }) => {
+            try {
+                if (!eventId) {
+                    return;
+                }
+
+                const roomId = getEventRoomId(eventId);
+                socket.join(roomId);
+
+                const totalLockedTickets = getEventLockedTicketCount(eventId);
+                const myHold = getEventUserLock(eventId, userId);
+
+                socket.emit("eventLocksSnapshot", {
+                    eventId: String(eventId),
+                    totalLockedTickets,
+                    myHold,
+                });
+            } catch (error) {
+                console.error("Join Event Error:", error.message);
+            }
+        });
+
+        socket.on("lockEventTickets", async ({ eventId, ticketCount }) => {
+            try {
+                if (!eventId || !mongoose.Types.ObjectId.isValid(eventId)) {
+                    return;
+                }
+
+                const qty = Number(ticketCount);
+
+                if (!Number.isInteger(qty) || qty < 1 || qty > 10) {
+                    socket.emit("eventLockError", {
+                        message: "Please select between 1 and 10 tickets.",
+                    });
+                    return;
+                }
+
+                const event = await ManagementEvent.findById(eventId);
+
+                if (!event) {
+                    socket.emit("eventLockError", {
+                        message: "Event not found.",
+                    });
+                    return;
+                }
+
+                const bookedAgg = await UserBooking.aggregate([
+                    {
+                        $match: {
+                            bookingType: "EVENT",
+                            eventId: new mongoose.Types.ObjectId(eventId),
+                            status: "CONFIRMED",
+                        },
+                    },
+                    {
+                        $group: {
+                            _id: null,
+                            total: { $sum: "$ticketCount" },
+                        },
+                    },
+                ]);
+
+                const bookedTickets = Number(bookedAgg[0]?.total || 0);
+                const lockedByOthers = getEventLockedTicketCount(
+                    eventId,
+                    userId
+                );
+                const available = Math.max(
+                    0,
+                    Number(event.totalTickets || 0) -
+                        bookedTickets -
+                        lockedByOthers
+                );
+
+                if (qty > available) {
+                    socket.emit("eventLockError", {
+                        message:
+                            available === 0
+                                ? "All remaining tickets are currently held by other users."
+                                : `Only ${available} ticket(s) available to hold right now.`,
+                    });
+                    return;
+                }
+
+                const roomId = getEventRoomId(eventId);
+                const roomLocks = getOrCreateEventLocks(roomId);
+                const existingLock = roomLocks.get(userId);
+
+                if (existingLock) {
+                    clearTimeout(existingLock.timeoutId);
+                }
+
+                const expiresAt = Date.now() + SEAT_LOCK_DURATION_MS;
+
+                const timeoutId = setTimeout(() => {
+                    const currentRoomLocks = eventTicketLocks.get(roomId);
+
+                    if (!currentRoomLocks) {
+                        return;
+                    }
+
+                    const currentLock = currentRoomLocks.get(userId);
+
+                    if (currentLock && currentLock.expiresAt <= Date.now()) {
+                        currentRoomLocks.delete(userId);
+
+                        if (currentRoomLocks.size === 0) {
+                            eventTicketLocks.delete(roomId);
+                        }
+
+                        io.to(roomId).emit("eventLockUpdated", {
+                            eventId: String(eventId),
+                            userId,
+                            ticketCount: 0,
+                            expiresAt: null,
+                            reason: "expired",
+                            totalLockedTickets:
+                                getEventLockedTicketCount(eventId),
+                        });
+                    }
+                }, SEAT_LOCK_DURATION_MS);
+
+                roomLocks.set(userId, {
+                    ticketCount: qty,
+                    expiresAt,
+                    timeoutId,
+                });
+
+                io.to(roomId).emit("eventLockUpdated", {
+                    eventId: String(eventId),
+                    userId,
+                    ticketCount: qty,
+                    expiresAt,
+                    reason: "locked",
+                    totalLockedTickets: getEventLockedTicketCount(eventId),
+                });
+            } catch (error) {
+                console.error("Lock Event Tickets Error:", error.message);
+
+                socket.emit("eventLockError", {
+                    message: "Failed to hold event tickets.",
+                });
+            }
+        });
+
+        socket.on("unlockEventTickets", ({ eventId }) => {
+            try {
+                if (!eventId) {
+                    return;
+                }
+
+                const roomId = getEventRoomId(eventId);
+                const roomLocks = eventTicketLocks.get(roomId);
+
+                if (!roomLocks) {
+                    return;
+                }
+
+                const existingLock = roomLocks.get(userId);
+
+                if (!existingLock) {
+                    return;
+                }
+
+                clearTimeout(existingLock.timeoutId);
+                roomLocks.delete(userId);
+
+                if (roomLocks.size === 0) {
+                    eventTicketLocks.delete(roomId);
+                }
+
+                io.to(roomId).emit("eventLockUpdated", {
+                    eventId: String(eventId),
+                    userId,
+                    ticketCount: 0,
+                    expiresAt: null,
+                    reason: "released",
+                    totalLockedTickets: getEventLockedTicketCount(eventId),
+                });
+            } catch (error) {
+                console.error("Unlock Event Tickets Error:", error.message);
             }
         });
 

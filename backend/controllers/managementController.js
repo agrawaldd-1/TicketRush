@@ -10,6 +10,23 @@ import { BookTheater } from "../models/BookTheater.js";
 import { ManagementEvent } from "../models/ManagementEvent.js";
 import { Movie } from "../models/Movie.js";
 
+const parseTimeSlotMinutes = (slotStr) => {
+  const raw = String(slotStr || "").trim().toUpperCase();
+  const match = raw.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);
+  if (!match) return null;
+  let hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  const meridiem = match[3];
+  if (meridiem === "PM" && hours < 12) hours += 12;
+  if (meridiem === "AM" && hours === 12) hours = 0;
+  return hours * 60 + minutes;
+};
+
+const isSameLocalDay = (d1, d2) =>
+  d1.getFullYear() === d2.getFullYear() &&
+  d1.getMonth() === d2.getMonth() &&
+  d1.getDate() === d2.getDate();
+
 const uploadBufferToCloudinary = (buffer, folder, resourceType = "image") =>
   new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
@@ -209,10 +226,28 @@ export const createBookMovie = async (req, res) => {
       }
 
       validDocs.push(doc);
-      const slots =
+      const rawSlots =
         doc.movieTimeSlots?.length > 0
           ? doc.movieTimeSlots
           : ["10:00", "13:15", "16:30", "19:45"];
+
+      const now = new Date();
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const slots = isSameLocalDay(targetDate, now)
+        ? rawSlots.filter((tSlot) => {
+            const m = parseTimeSlotMinutes(tSlot);
+            return m === null || m > nowMinutes;
+          })
+        : rawSlots;
+
+      if (slots.length === 0) {
+        validDocs.pop();
+        skippedTheaters.push({
+          theaterName: doc.theaterName,
+          reason: "All showtime slots for today have already passed",
+        });
+        continue;
+      }
 
       for (const tSlot of slots) {
         autoTimetable.push({

@@ -9,6 +9,7 @@ import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import managementRoutes from "./routes/managementRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import publicRoutes from "./routes/publicRoutes.js";
 
 dotenv.config({ path: "./.env" });
 
@@ -36,6 +37,8 @@ app.use("/api/management", managementRoutes);
 app.use("/api/v1/management", managementRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
+app.use("/api/public", publicRoutes);
+app.use("/api/v1/public", publicRoutes);
 
 const PORT = process.env.PORT || 5000;
 

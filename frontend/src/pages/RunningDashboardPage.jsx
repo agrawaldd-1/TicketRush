@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import {
-  Calendar,
-  Clapperboard,
   Film,
   IndianRupee,
   Loader2,
@@ -135,7 +133,7 @@ export default function RunningDashboardPage() {
                     <img
                       src={m.posterUrl}
                       alt={m.title}
-                      className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                      className="aspect-[2/3] w-full object-cover"
                     />
                   ) : (
                     <div className="flex aspect-[2/3] w-full items-center justify-center bg-[#EFE0BB] text-[#7A5A44]">
@@ -159,52 +157,7 @@ export default function RunningDashboardPage() {
         )}
       </section>
 
-      {/* Section 2: Scheduled Movie Releases */}
-      <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-[#3B271D]">
-          <Clapperboard className="h-5 w-5 text-[#AF734A]" /> Scheduled Movie
-          Releases
-        </h2>
-        {data.bookMovies.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#C0A891] p-8 text-center text-sm text-[#7A5A44]">
-            No scheduled movie releases yet.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {data.bookMovies.map((bm) => (
-              <div
-                key={bm._id}
-                className="rounded-2xl border border-[#C0A891]/70 bg-white p-4 shadow-sm space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif text-base font-bold text-[#3B271D]">
-                    {bm.movieTitle}{" "}
-                    <span className="ml-1 rounded-full bg-[#EFE0BB] px-2 py-0.5 text-[10px] font-bold text-[#7A5A44]">
-                      {bm.movieFormat || "2D"} · {bm.movieCategory}
-                    </span>
-                  </h3>
-                  <span className="text-xs font-semibold text-[#7A5A44]">
-                    <Calendar className="inline h-3.5 w-3.5 mr-1" />
-                    {new Date(bm.bookDate).toLocaleDateString()}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {(bm.theaters || []).map((t, i) => (
-                    <span
-                      key={i}
-                      className="rounded-lg bg-[#FFFAF1] border border-[#C0A891]/50 px-2 py-0.5 text-[11px] font-semibold text-[#3B271D]"
-                    >
-                      {t.theaterName} ({t.city}): {formatINR(t.finalPrice)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Section 3: All Booked Events */}
+      {/* Section 2: All Booked Events */}
       <section className="space-y-4">
         <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-[#3B271D]">
           <Mic2 className="h-5 w-5 text-[#AF734A]" /> Concerts, Standups &

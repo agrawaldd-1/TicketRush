@@ -11,6 +11,8 @@ import {
   CreditCard,
   Mic2,
   Video,
+  MapPin,
+  ChevronDown,
   User,
   LogIn,
   UserPlus,
@@ -18,7 +20,12 @@ import {
 } from "lucide-react";
 import { TicketRushLogo } from "./BrandMark";
 
-export default function Navbar({ currentUser, onLogout }) {
+export default function Navbar({
+  currentUser,
+  onLogout,
+  selectedCity,
+  onOpenCityModal,
+}) {
   const isAdmin = currentUser?.role === "ADMIN";
   const isManagement = currentUser?.role === "MANAGEMENT";
 
@@ -114,6 +121,17 @@ export default function Navbar({ currentUser, onLogout }) {
 
         {/* Auth Actions */}
         <div className="flex items-center gap-2">
+          {!isAdmin && !isManagement && (
+            <button
+              type="button"
+              onClick={onOpenCityModal}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-tr-tan bg-tr-moonrise px-3 py-2 text-xs font-bold capitalize text-tr-brown transition hover:border-tr-ochre"
+            >
+              <MapPin size={13} className="text-tr-ochre" />
+              <span>{selectedCity || "Select City"}</span>
+              <ChevronDown size={13} />
+            </button>
+          )}
           {currentUser ? (
             <>
               <Link

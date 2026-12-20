@@ -1,9 +1,49 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { User, LogIn, UserPlus, ArrowRight, Server } from "lucide-react";
+import {
+  User,
+  LogIn,
+  UserPlus,
+  ArrowRight,
+  Film,
+  Mic2,
+  MapPin,
+  IndianRupee,
+  Ticket,
+  Loader2,
+} from "lucide-react";
+import api from "../services/api.js";
+import { formatINR } from "../utils/formatters.js";
 
-export default function HomePage({ currentUser, backendOnline }) {
-  const isAdmin = currentUser?.role === "ADMIN";
+export default function HomePage({
+  currentUser,
+  backendOnline,
+  selectedCity,
+  onOpenCityModal,
+}) {
+  const [movies, setMovies] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    const params = selectedCity ? { city: selectedCity } : {};
+    api
+      .get("/public/movies", { params })
+      .then((res) => {
+        if (!active) return;
+        setMovies(res.data.movies || []);
+        setEvents(res.data.events || []);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedCity]);
 
   const accountCards = currentUser
     ? [
@@ -19,7 +59,7 @@ export default function HomePage({ currentUser, backendOnline }) {
         {
           to: "/login",
           title: "Sign In",
-          desc: "Log in with your email & password to receive your JWT Bearer token.",
+          desc: "Log in with your email & password to book movie and event tickets.",
           icon: <LogIn size={20} className="text-tr-ochre" />,
           badge: "/login",
         },
@@ -33,100 +73,161 @@ export default function HomePage({ currentUser, backendOnline }) {
       ];
 
   return (
-    <div className="mx-auto w-full max-w-[1280px] space-y-10 px-4 pt-6 sm:px-6">
-      {/* Hero Overview */}
-      <section className="rounded-3xl border border-tr-tan bg-tr-moonrise p-7 shadow-tr-warm sm:p-10">
-        <div className="mb-3 flex flex-wrap items-center gap-2.5">
-          <span className="rounded-full bg-tr-ochre px-3 py-1 text-xs font-bold text-tr-white">
-            TicketRush Platform
-          </span>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-              backendOnline
-                ? "bg-tr-white text-tr-brown"
-                : "border border-tr-sand bg-tr-sand/20 text-tr-amber-ink"
-            }`}
-          >
-            <Server size={12} />
-            {backendOnline ? "Backend Connected (/api/v1)" : "Backend Offline"}
-          </span>
-        </div>
-
-        <h1 className="font-display mb-3 text-3xl font-bold text-tr-brown sm:text-4xl">
-          {currentUser ? `Welcome back, ${currentUser.name}` : "Welcome to TicketRush"}
-        </h1>
-        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-tr-espresso">
-          {currentUser
-            ? `Signed in as ${currentUser.role}. Every screen has its own dedicated URL connected to the Express + MongoDB backend.`
-            : "Sign in or create a User account to explore TicketRush."}
-        </p>
-
-        <div className="flex flex-wrap gap-3">
-          {!currentUser ? (
-            <>
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 rounded-xl bg-tr-chestnut px-5 py-3 text-sm font-bold text-tr-white no-underline shadow-sm transition hover:bg-tr-ochre"
-              >
-                Sign In <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/register"
-                className="inline-flex items-center gap-2 rounded-xl border border-tr-tan bg-tr-white px-5 py-3 text-sm font-bold text-tr-brown no-underline transition hover:border-tr-ochre"
-              >
-                Create Account
-              </Link>
-            </>
-          ) : isAdmin ? (
-            <Link
-              to="/admin/revenue"
-              className="inline-flex items-center gap-2 rounded-xl bg-tr-chestnut px-5 py-3 text-sm font-bold text-tr-white no-underline shadow-sm transition hover:bg-tr-ochre"
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 space-y-10">
+      {/* Currently Running Movies (User Discovery) */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#AF734A]">
+              Now Showing {selectedCity ? `in ${selectedCity}` : ""}
+            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-3">
+              <h1 className="font-serif text-3xl font-bold text-[#3B271D]">
+                Recommended Movies
+              </h1>
+              {selectedCity && (
+                <button
+                  type="button"
+                  onClick={onOpenCityModal}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#C0A891] bg-[#EFE0BB]/60 px-3 py-1 text-xs font-bold capitalize text-[#3B271D] hover:border-[#AF734A]"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[#AF734A]" />
+                  {selectedCity} (Change)
+                </button>
+              )}
+            </div>
+          </div>
+          {backendOnline !== null && (
+            <span
+              className={`rounded-full px-3 py-1 text-[11px] font-bold ${
+                backendOnline
+                  ? "bg-emerald-100 text-emerald-800"
+                  : "bg-red-100 text-red-800"
+              }`}
             >
-              Open Admin Revenue Console <ArrowRight size={16} />
-            </Link>
-          ) : (
-            <Link
-              to="/profile"
-              className="inline-flex items-center gap-2 rounded-xl bg-tr-chestnut px-5 py-3 text-sm font-bold text-tr-white no-underline shadow-sm transition hover:bg-tr-ochre"
-            >
-              Open My Profile <ArrowRight size={16} />
-            </Link>
+              {backendOnline ? "API Online" : "API Offline"}
+            </span>
           )}
         </div>
+
+        {loading ? (
+          <div className="flex items-center gap-2 py-10 text-sm text-[#7A5A44]">
+            <Loader2 className="h-5 w-5 animate-spin text-[#AF734A]" />
+            Loading movies...
+          </div>
+        ) : movies.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#C0A891] p-8 text-center text-sm text-[#7A5A44]">
+            No movies currently running.
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {movies.map((m) => (
+              <Link
+                key={m._id}
+                to={`/movies/${m._id}`}
+                className="group flex flex-col no-underline"
+              >
+                <div className="relative overflow-hidden rounded-xl border border-[#C0A891]/60 bg-[#3B271D] shadow-sm">
+                  {m.posterUrl ? (
+                    <img
+                      src={m.posterUrl}
+                      alt={m.title}
+                      className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex aspect-[2/3] w-full items-center justify-center bg-[#EFE0BB] text-[#7A5A44]">
+                      <Film className="h-10 w-10" />
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between bg-black/95 px-3 py-1.5 text-[11px] font-semibold text-white">
+                    <span>{(m.language || ["Hindi"]).join(", ")}</span>
+                    <span>{m.durationMinutes}m</span>
+                  </div>
+                </div>
+                <h3 className="mt-2.5 truncate text-sm font-bold text-[#3B271D] group-hover:text-[#AF734A]">
+                  {m.title}
+                </h3>
+                <p className="mt-0.5 truncate text-xs text-[#7A5A44]">
+                  {(m.genre || []).join("/") || "Movie"}
+                </p>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* Account Routes */}
-      <section>
-        <h2 className="font-display mb-4 text-2xl font-bold text-tr-brown">
-          Account &amp; Authentication
-        </h2>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {accountCards.map((card) => (
-            <Link
-              key={card.to}
-              to={card.to}
-              className="group flex flex-col justify-between rounded-[20px] border border-tr-tan bg-tr-surface p-5 no-underline shadow-tr-card transition hover:-translate-y-1 hover:border-tr-ochre hover:shadow-tr-warm"
-            >
-              <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="grid h-10 w-10 place-items-center rounded-xl border border-tr-tan bg-tr-moonrise">
-                    {card.icon}
+      {/* Live Events */}
+      {events.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-[#3B271D]">
+            <Mic2 className="h-5 w-5 text-[#AF734A]" /> Concerts, Standups &
+            Events
+          </h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {events.map((ev) => (
+              <div
+                key={ev._id}
+                className="rounded-2xl border border-[#C0A891]/70 bg-white p-4 shadow-sm space-y-2.5"
+              >
+                <div className="flex items-start gap-3">
+                  {ev.posterUrl && (
+                    <img
+                      src={ev.posterUrl}
+                      alt={ev.eventTitle}
+                      className="h-14 w-11 rounded-lg object-cover border border-[#C0A891]"
+                    />
+                  )}
+                  <div>
+                    <h3 className="font-serif text-base font-bold text-[#3B271D]">
+                      {ev.eventTitle}
+                    </h3>
+                    <span className="inline-block rounded-full bg-[#EFE0BB] px-2 py-0.5 text-[10px] font-bold text-[#7A5A44]">
+                      {ev.eventType}
+                    </span>
                   </div>
-                  <span className="font-mono rounded-full bg-tr-moonrise px-2.5 py-0.5 text-[11px] font-semibold text-tr-brown">
-                    {card.badge}
-                  </span>
                 </div>
-                <h3 className="mb-1.5 text-lg font-bold text-tr-brown group-hover:text-tr-ochre">
-                  {card.title}
+                <p className="flex items-center gap-1 text-xs text-[#7A5A44] capitalize">
+                  <MapPin className="h-3.5 w-3.5" /> {ev.venue}, {ev.city}
+                </p>
+                <div className="flex items-center justify-between text-xs font-bold text-[#3B271D] pt-1 border-t border-[#C0A891]/40">
+                  <span>
+                    <IndianRupee className="inline h-3.5 w-3.5" />
+                    {formatINR(ev.eventPrice)}
+                  </span>
+                  <span>
+                    <Ticket className="inline h-3.5 w-3.5 mr-1" />
+                    {ev.totalTickets} tickets
+                  </span>
+                  <span>{new Date(ev.eventDate).toLocaleDateString()}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Account Quick Actions */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {accountCards.map((c) => (
+          <Link
+            key={c.to}
+            to={c.to}
+            className="flex items-center justify-between rounded-2xl border border-tr-tan bg-tr-moonrise/60 p-5 no-underline transition hover:border-tr-ochre"
+          >
+            <div className="flex items-start gap-3">
+              <div className="rounded-xl bg-tr-white p-2.5 shadow-sm">
+                {c.icon}
+              </div>
+              <div>
+                <h3 className="font-serif text-base font-bold text-tr-brown">
+                  {c.title}
                 </h3>
-                <p className="text-xs leading-relaxed text-tr-espresso">{card.desc}</p>
+                <p className="mt-0.5 text-xs text-tr-espresso">{c.desc}</p>
               </div>
-              <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-tr-ochre">
-                Open Page <ArrowRight size={13} />
-              </div>
-            </Link>
-          ))}
-        </div>
+            </div>
+            <ArrowRight size={18} className="text-tr-ochre" />
+          </Link>
+        ))}
       </section>
     </div>
   );

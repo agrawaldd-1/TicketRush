@@ -1,9 +1,9 @@
 import { Router } from "express";
 import {
-  registerUser,
-  loginUser,
-  getProfile,
-  updateProfile,
+    registerUser,
+    loginUser,
+    getProfile,
+    updateProfile,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 

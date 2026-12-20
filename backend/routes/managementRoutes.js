@@ -1,16 +1,16 @@
 import { Router } from "express";
 import {
-  getRegisteredTheatersForManagement,
-  createBookMovie,
-  getBookMovies,
-  deleteBookMovie,
-  createManagementEvent,
-  getManagementEvents,
-  deleteManagementEvent,
-  createMovie,
-  getMovies,
-  toggleMovieStatus,
-  deleteMovie,
+    getRegisteredTheatersForManagement,
+    createBookMovie,
+    getBookMovies,
+    deleteBookMovie,
+    createManagementEvent,
+    getManagementEvents,
+    deleteManagementEvent,
+    createMovie,
+    getMovies,
+    toggleMovieStatus,
+    deleteMovie,
 } from "../controllers/managementController.js";
 import { protect, authorize } from "../middleware/authMiddleware.js";
 import { uploadMovieMedia, uploadEventPoster } from "../middleware/uploadMiddleware.js";

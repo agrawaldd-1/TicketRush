@@ -1,17 +1,17 @@
 import { Router } from "express";
 import {
-  getRevenueStats,
-  getAllUsers,
-  updateUserVerification,
-  updateUserRole,
-  getAllEventsForAdmin,
-  updateEventApproval,
-  getAllBookingsForAdmin,
-  getAllPaymentsForAdmin,
-  createBookTheater,
-  getBookTheaters,
-  updateBookTheater,
-  deleteBookTheater,
+    getRevenueStats,
+    getAllUsers,
+    updateUserVerification,
+    updateUserRole,
+    getAllEventsForAdmin,
+    updateEventApproval,
+    getAllBookingsForAdmin,
+    getAllPaymentsForAdmin,
+    createBookTheater,
+    getBookTheaters,
+    updateBookTheater,
+    deleteBookTheater,
 } from "../controllers/adminController.js";
 import { protect, authorize } from "../middleware/authMiddleware.js";
 

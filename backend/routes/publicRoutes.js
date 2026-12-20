@@ -1,7 +1,7 @@
 import { Router } from "express";
 import {
-  getPublicMoviesAndEvents,
-  getPublicMovieDetails,
+    getPublicMoviesAndEvents,
+    getPublicMovieDetails,
 } from "../controllers/userController.js";
 
 const router = Router();
